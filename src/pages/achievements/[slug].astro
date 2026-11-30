@@ -24,9 +24,9 @@ const hasEvidence = achievement.data.evidence.length > 0
 const hasRelatedLink = achievement.data.link.length > 0
 ---
 
-<Layout title={`${achievement.data.title} — Achievements`}>
+<Layout title={`${achievement.data.title} — Achievements`} terminal>
+  <Navbar current="Achievements" theme="terminal" />
   <main class="detail-page detail-achievement min-h-screen bg-[#090909] text-[#f3efe4]">
-    <Navbar current="Achievements" />
 
     <!-- HERO -->
     <section class="site-grid px-6 pt-36 pb-20">

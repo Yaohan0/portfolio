@@ -27,9 +27,9 @@ const hasTopics = lab.data.topics.length > 0
 const hasFiles = lab.data.files.length > 0
 ---
 
-<Layout title={`${lab.data.title} — Technical Work`}>
+<Layout title={`${lab.data.title} — Technical Work`} terminal>
+  <Navbar current="Labs" theme="terminal" />
   <main class="detail-page detail-lab min-h-screen bg-[#090909] text-[#f3efe4]">
-    <Navbar current="Labs" />
 
     <!-- HERO -->
     <section class="site-grid px-6 pt-36 pb-16">

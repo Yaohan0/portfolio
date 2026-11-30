@@ -4,12 +4,12 @@ import Navbar from '../components/Navbar.astro'
 import { withBase } from '../utils/paths'
 ---
 
-<Layout title="More about me — Yaohan" description="Yaohan Wang’s interests, kayak racing, NCC Sea leadership and CTF experience.">
+<Layout title="More about me — Yaohan" description="Yaohan Wang’s interests, kayak racing, NCC Sea leadership and CTF experience." terminal>
+  <Navbar current="About" theme="terminal" />
   <main class="section-page about-page">
-    <Navbar current="About" />
-
-    <div class="about-content">
-      <header>
+    <div class="terminal-shell about-content">
+      <header class="terminal-subpage-heading">
+        <p class="terminal-prompt" aria-hidden="true">~/about</p>
         <h1>More about me<span>.</span></h1>
         <p>I’m a Cybersecurity &amp; Digital Forensics student at Temasek Polytechnic. I enjoy working through problems with other people, whether I’m investigating a security challenge or trying to get four paddlers into the same rhythm.</p>
       </header>
@@ -41,30 +41,22 @@ import { withBase } from '../utils/paths'
 </Layout>
 
 <style>
-  .about-page { background: #10100f; color: #e9e4d9; }
   .about-content {
-    width: min(1040px, calc(100% - 40px));
-    margin-inline: auto;
-    padding-block: clamp(135px, 15vw, 180px) 92px;
+    padding-bottom: 92px;
   }
-  header { margin-bottom: clamp(44px, 7vw, 82px); }
-  h1 {
-    font: 400 clamp(3.15rem, 10vw, 8rem)/.93 "Cormorant Garamond", Georgia, serif;
-    letter-spacing: -.055em;
-    margin-bottom: 24px;
-  }
-  h1 span { color: #d25b49; }
-  p { max-width: 65ch; color: #c4bcb1; line-height: 1.7; }
+  header { margin-bottom: 26px; }
+  p { max-width: 65ch; color: var(--term-muted); line-height: 1.7; }
   .about-stories {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-    gap: 28px clamp(24px, 5vw, 62px);
+    gap: 16px;
   }
-  section { border-top: 1px solid #47423b; padding-top: 20px; scroll-margin-top: 110px; }
-  h2 { margin-bottom: 10px; font-size: 1.4rem; }
+  section { border: 1px solid var(--term-border); border-radius: 8px; background: var(--term-panel); padding: 22px; }
+  h2 { margin-bottom: 10px; font: 650 1.05rem var(--term-mono); }
   section a {
     display: inline-block;
     margin-top: 14px;
+    color: var(--term-blue);
     text-decoration: underline;
     text-underline-offset: 4px;
   }

@@ -1,7 +1,7 @@
 ---
 import { base, withBase } from '../utils/paths'
-interface Props { current?: string; theme?: 'dark' | 'light' }
-const { current = 'Home' } = Astro.props
+interface Props { current?: string; theme?: 'dark' | 'light' | 'terminal' }
+const { current = 'Home', theme } = Astro.props
 const links = [
   { label: 'Home', href: base, activeFor: 'Home' },
   { label: 'Technical Skills', href: withBase('skills'), activeFor: 'Skills' },
@@ -10,6 +10,20 @@ const links = [
   { label: 'Credentials', href: withBase('achievements'), activeFor: 'Achievements' },
 ]
 ---
+{theme === 'terminal' ? (
+  <header class="terminal-site-nav">
+    <nav class="terminal-shell" aria-label="Main navigation">
+      <a href={base} class="terminal-brand" aria-label="Yaohan home"><span aria-hidden="true">[</span>YH<span aria-hidden="true">]</span></a>
+      <div class="terminal-nav-links">
+        {links.map((link) => (
+          <a href={link.href} aria-current={link.activeFor === current ? 'page' : undefined}><span aria-hidden="true">/</span>{link.label}</a>
+        ))}
+        <a href={`${base.replace(/\/$/, '')}/#contact`}><span aria-hidden="true">/</span>Contact</a>
+      </div>
+    </nav>
+  </header>
+) : (
+<Fragment>
 <header class="site-nav">
   <nav><a href={base} class="site-brand" aria-label="Yaohan home">YH.</a>
     <div class="nav-links" id="primary-nav">{links.map((link) => <a href={link.href} class:list={[{ active: link.activeFor === current }]}>{link.label}</a>)}</div>
@@ -17,6 +31,8 @@ const links = [
   </nav>
 </header>
 <div class="page-progress" aria-hidden="true"><span></span></div>
+</Fragment>
+)}
 <style is:inline>
   .site-nav nav { gap: 12px; }
   .site-nav .nav-toggle { display: none !important; }
@@ -71,10 +87,15 @@ const links = [
   }
 </style>
 <script is:inline data-astro-rerun>
-  const progress = document.querySelector('.page-progress span');
-  const updateProgress = () => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    progress.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-  };
-  addEventListener('scroll', updateProgress, { passive: true }); updateProgress();
+  (() => {
+    const progress = document.querySelector('.page-progress span');
+    if (!progress) return;
+    const updateProgress = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      progress.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    };
+    addEventListener('scroll', updateProgress, { passive: true });
+    document.addEventListener('astro:before-swap', () => removeEventListener('scroll', updateProgress), { once: true });
+    updateProgress();
+  })();
 </script>

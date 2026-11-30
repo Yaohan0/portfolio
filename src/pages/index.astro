@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import Navbar from '../components/Navbar.astro'
+import TerminalPanel from '../components/TerminalPanel.astro'
 import { getCollection } from 'astro:content'
 import { withBase } from '../utils/paths'
 
@@ -13,156 +14,97 @@ const profile = profileEntries[0]?.data ?? {
   latitude: 1.3521,
   longitude: 103.8198,
   temperatureUnit: 'celsius',
-  status: 'Online',
-  statusMessage: 'Learning, training and building.',
   cover: '/profile/yaohan-kayak-hero.png',
 }
+const photo = withBase(profile.cover || '/profile/yaohan-kayak-hero.png')
 const caseStudies = (await getCollection('labs', ({ data }) =>
   data.type === 'Academic project' && data.status.trim().toLowerCase() === 'completed',
 )).sort((a, b) => a.data.order - b.data.order)
-
 ---
 
-<Layout title="Yaohan — Cybersecurity Portfolio">
-  <main class="portfolio-shell home-clean">
-    <Navbar current="Home" />
+<Layout title="Yaohan — Cybersecurity Portfolio" terminal>
+  <Navbar current="Home" theme="terminal" />
+  <main class="terminal-home">
+    <section class="terminal-hero-home" aria-labelledby="hero-title">
+      <div class="terminal-shell hero-inner">
+        <div class="ascii-art" aria-hidden="true" data-ascii-art>
+          <img src={photo} alt="" fetchpriority="high" />
+          <canvas></canvas>
+        </div>
+        <div
+          class="terminal-location"
+          data-location
+          data-timezone={profile.timezone}
+          data-latitude={profile.latitude}
+          data-longitude={profile.longitude}
+          data-temperature-unit={profile.temperatureUnit}
+        >
+          <span>{profile.location}</span>
+          <time data-clock></time>
+          <span data-weather></span>
+        </div>
 
-    <section
-      class="profile-hero"
-      aria-labelledby="hero-title"
-      data-latitude={profile.latitude}
-      data-longitude={profile.longitude}
-      data-timezone={profile.timezone}
-      data-temperature-unit={profile.temperatureUnit}
-    >
-      <div class="profile-grid" aria-hidden="true"></div>
-      <div class="profile-location">
-        <span>LIVE FROM {profile.location.toUpperCase()}</span>
-        <strong><time id="sg-time">Singapore time</time></strong>
-        <b id="sg-temp">Loading weather</b>
-      </div>
-
-      <div class="profile-copy">
-        <p class="profile-handle">Temasek Polytechnic · Singapore</p>
-        <h1 id="hero-title">{profile.name}<em aria-hidden="true">/</em></h1>
-        <p class="profile-role">{profile.role}</p>
-        <p class="profile-intro">I’m {profile.name}, and I study cybersecurity and digital forensics at Temasek Polytechnic. I’m curious about how networks work, how investigators piece together digital evidence, and what I can build with Python. Outside class, I train and compete with TP Kayak Racing and unwind with a few rounds of Brawl Stars.</p>
-        <div class="profile-actions">
-          <a id="experience" class="profile-primary" href={withBase('about/')}>More about me <span aria-hidden="true">↗</span></a>
-          <a href={withBase('labs/')}>Technical work <span aria-hidden="true">↗</span></a>
-          <a href="https://www.linkedin.com/in/yaohan-wang-a22951363/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/Yaohan0" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <div class="hero-terminal">
+          <TerminalPanel title="~/portfolio">
+            <p class="terminal-prompt"><span aria-hidden="true">$</span> whoami</p>
+            <h1 id="hero-title">Hi, I’m <span>{profile.name}.</span></h1>
+            <p class="terminal-role">{profile.role}<br />Temasek Polytechnic</p>
+            <div class="terminal-actions">
+              <a class="terminal-button" href="#records">View technical work <span aria-hidden="true">↘</span></a>
+              <a id="experience" class="terminal-text-link" href={withBase('about/')}>More about me <span aria-hidden="true">↗</span></a>
+            </div>
+          </TerminalPanel>
         </div>
       </div>
-
-      <figure class="profile-visual">
-        {profile.cover && <img class="profile-portrait" src={withBase(profile.cover)} alt={`${profile.name} kayaking during race training`} />}
-        <figcaption><span>TP KAYAK RACING</span><span>Pesta Sukan | 2026</span></figcaption>
-        <span class="float-icon float-icon--shield" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 2.8 8 7 10 4.2-2 7-5.4 7-10V6l-7-3Z"/><path d="m9.5 12 1.7 1.7 3.6-4"/></svg>
-        </span>
-        <span class="float-icon float-icon--code" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>
-        </span>
-        <span class="float-icon float-icon--paddle" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="m5 19 14-14M4 20c-1-1-1-3 0-4l3-3 4 4-3 3c-1 1-3 1-4 0ZM20 4c1 1 1 3 0 4l-3 3-4-4 3-3c1-1 3-1 4 0Z"/></svg>
-        </span>
-      </figure>
-
-      <div class="profile-scroll" aria-hidden="true"><span>SCROLL TO EXPLORE</span><i></i></div>
     </section>
 
-    <script is:inline data-astro-rerun>
-      (() => {
-        const hero = document.querySelector('.profile-hero');
-        const timeNode = document.getElementById('sg-time');
-        const tempNode = document.getElementById('sg-temp');
-        if (!hero || !timeNode || !tempNode) return;
+    <section id="about" class="terminal-shell terminal-section" aria-labelledby="home-about-title">
+      <div class="terminal-section-heading">
+        <h2 id="home-about-title"><span aria-hidden="true">~/</span> About me</h2>
+      </div>
+      <div class="terminal-biography">
+        <figure>
+          <img src={photo} alt={profile.name + ' kayaking at Pesta Sukan'} loading="lazy" decoding="async" />
+          <figcaption>TP Kayak Racing · Pesta Sukan 2026</figcaption>
+        </figure>
+        <TerminalPanel title="bio.txt">
+          <p class="terminal-prompt"><span aria-hidden="true">$</span> cat bio.txt</p>
+          <p>I’m curious about how networks work, how investigators piece together digital evidence, and what I can build with Python. Outside class, I train and compete with TP Kayak Racing and unwind with a few rounds of Brawl Stars.</p>
+          <div class="terminal-actions">
+            <a class="terminal-text-link" href={withBase('about/')}>Read more about me <span aria-hidden="true">↗</span></a>
+            <a class="terminal-text-link" href={withBase('skills/')}>Explore my skills <span aria-hidden="true">↗</span></a>
+          </div>
+        </TerminalPanel>
+      </div>
+    </section>
 
-        const timezone = hero.dataset.timezone || 'Asia/Singapore';
-        const latitude = hero.dataset.latitude || '1.3521';
-        const longitude = hero.dataset.longitude || '103.8198';
-        const temperatureUnit = hero.dataset.temperatureUnit === 'fahrenheit' ? 'fahrenheit' : 'celsius';
-        const unitSymbol = temperatureUnit === 'fahrenheit' ? '°F' : '°C';
-        const clock = new Intl.DateTimeFormat('en-SG', {
-          timeZone: timezone,
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          hour12: false,
-        });
-        const updateClock = () => { timeNode.textContent = `${clock.format(new Date())} SGT`; };
-        updateClock();
-        setInterval(updateClock, 1000);
-
-        const endpoint = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(latitude)}&longitude=${encodeURIComponent(longitude)}&current=temperature_2m&temperature_unit=${temperatureUnit}`;
-        fetch(endpoint)
-          .then((response) => {
-            if (!response.ok) throw new Error('Weather request failed');
-            return response.json();
-          })
-          .then((weather) => {
-            const value = weather?.current?.temperature_2m;
-            tempNode.textContent = Number.isFinite(value) ? `${Math.round(value)}${unitSymbol}` : 'Weather unavailable';
-          })
-          .catch(() => { tempNode.textContent = 'Weather unavailable'; });
-
-      })();
-    </script>
-
-    <section id="records" class="reference-projects interview-section" aria-labelledby="work-title">
-      <h2 id="work-title">Selected technical work<span>.</span></h2>
-      <div class="reference-project-grid interview-grid">
+    <section id="records" class="terminal-shell terminal-section" aria-labelledby="work-title">
+      <div class="terminal-section-heading">
+        <h2 id="work-title"><span aria-hidden="true">~/</span> Selected work</h2>
+        <a class="terminal-text-link" href={withBase('labs/')}>All technical work <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="terminal-work-grid">
         {caseStudies.map(({ data }) => (
-          <a class="reference-project-card interview-card" href={withBase(`labs/${data.slug}/`)}>
+          <a class="terminal-work-card" href={withBase('labs/' + data.slug + '/')}>
             <h3>{data.title}</h3>
             <p>{data.description}</p>
-            <span class="interview-card-link">View case study <span aria-hidden="true">↗</span></span>
+            <span class="terminal-text-link">View case study <span aria-hidden="true">↗</span></span>
           </a>
         ))}
       </div>
-      <a class="interview-section-link" href={withBase('skills/')}>View technical skills <span aria-hidden="true">↗</span></a>
     </section>
 
-    <footer class="portfolio-footer">
-      <p class="footer-mark">YH.</p><h2>Let’s talk.</h2><p>Open to internship opportunities, technical collaborations, and conversations about cybersecurity, digital forensics, networking, and practical IT work.</p>
-      <div class="footer-links">
-        <a class="footer-email" href="mailto:2503587D@student.tp.edu.sg">Email ↗</a>
-        <a class="footer-email" href="https://www.linkedin.com/in/yaohan-wang-a22951363/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-        <a class="footer-email" href="https://github.com/Yaohan0" target="_blank" rel="noreferrer">GitHub ↗</a>
+    <footer id="contact" class="terminal-shell terminal-section terminal-contact">
+      <div class="terminal-section-heading"><h2><span aria-hidden="true">~/</span> Contact</h2></div>
+      <p>Open to conversations about cybersecurity, digital forensics and practical IT work.</p>
+      <div class="terminal-actions">
+        <a class="terminal-button" href="mailto:2503587D@student.tp.edu.sg">Email <span aria-hidden="true">↗</span></a>
+        <a class="terminal-text-link" href="https://www.linkedin.com/in/yaohan-wang-a22951363/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="terminal-text-link" href="https://github.com/Yaohan0" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="footer-bottom"><span>© 2026 Yaohan</span><span>Temasek Polytechnic · Singapore</span><span>Built with care</span></div>
     </footer>
   </main>
-
+  <script>
+    import '../scripts/terminal-home'
+  </script>
 </Layout>
-
-<style>
-  .interview-section {
-    padding-block: clamp(44px, 6vw, 80px);
-    scroll-margin-top: 100px;
-  }
-  #experience { scroll-margin-top: 100px; }
-  .interview-grid { gap: 16px; }
-  @media (min-width: 901px) {
-    .interview-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
-  .interview-card {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: clamp(20px, 3vw, 30px);
-    border: 1px solid #303036;
-    background: #101014;
-    scroll-margin-top: 100px;
-  }
-  .interview-card h3 { color: #f3efe4; font-size: 1.28rem; line-height: 1.2; }
-  .interview-card p { color: #bdb9b4; line-height: 1.65; }
-  .interview-card-link, .interview-section-link {
-    color: #f3efe4;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-  .interview-card-link { margin-top: auto; padding-top: 8px; }
-  .interview-section-link { display: inline-block; margin-top: 24px; }
-</style>

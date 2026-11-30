@@ -44,15 +44,16 @@ const coursework = [
 ]
 ---
 
-<Layout title="Technical Skills — Yaohan">
+<Layout title="Technical Skills — Yaohan" terminal>
+  <Navbar current="Skills" theme="terminal" />
   <main class="section-page skills-page">
-    <Navbar current="Skills" />
-    <header class="skills-hero">
-      <div><h1>Technical<br /><span>skills.</span></h1></div>
+    <header class="terminal-shell terminal-subpage-heading">
+      <p class="terminal-prompt" aria-hidden="true">~/skills</p>
+      <h1>Technical skills<span>.</span></h1>
       <p>My Temasek Polytechnic coursework spans Python, interface design, data analytics, networking, digital forensics and cybersecurity.</p>
     </header>
 
-    <section class="coursework" aria-labelledby="coursework-title">
+    <section class="terminal-shell coursework" aria-labelledby="coursework-title">
       <h2 id="coursework-title">Coursework</h2>
       <div class="coursework-grid">
         {coursework.map(({ area, modules }) => (
@@ -72,10 +73,10 @@ const coursework = [
     </section>
 
     {skills.length > 0 && (
-      <section class="skill-matrix" aria-labelledby="practised-title">
+      <section class="terminal-shell practice-skills" aria-labelledby="practised-title">
         <h2 id="practised-title">Skills in practice</h2>
         {skills.map(({ data: skill }) => (
-          <article class="skill-record">
+          <article class="practice-record">
             <div class="skill-title">
               <small>{skill.category}</small>
               <h3>{skill.name}</h3>
@@ -92,33 +93,42 @@ const coursework = [
 </Layout>
 
 <style>
-  .coursework { max-width: 1400px; margin-inline: auto; padding: 28px clamp(20px, 4vw, 32px) 64px; }
-  .coursework > h2, .skill-matrix > h2 { margin-bottom: 24px; font-size: clamp(1.55rem, 3vw, 2.5rem); }
+  .coursework { padding-block: 32px 54px; }
+  .coursework > h2, .practice-skills > h2 { margin-bottom: 20px; font: 680 clamp(1.3rem, 3vw, 1.9rem) var(--term-mono); }
   .coursework-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 370px), 1fr));
     gap: 18px;
   }
-  .subject-area { border: 1px solid currentColor; padding: clamp(16px, 3vw, 26px); }
+  .subject-area { border: 1px solid var(--term-border); border-radius: 8px; background: var(--term-panel); padding: clamp(16px, 3vw, 24px); }
   .subject-area h3 { margin-bottom: 12px; font-size: 1.25rem; font-weight: 700; }
   .subject-row {
     display: grid;
     grid-template-columns: 6ch minmax(0, 1fr);
     gap: 14px;
     padding-block: 10px;
-    border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    border-top: 1px solid var(--term-border);
     align-items: baseline;
   }
-  .subject-row dt { font: 700 .83rem "JetBrains Mono", monospace; }
-  .subject-row small { display: block; margin-top: 3px; font-size: .85rem; }
-  .skill-matrix .skill-record {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  .subject-row dt { color: var(--term-green); font: 700 .83rem var(--term-mono); }
+  .subject-row small { display: block; margin-top: 3px; font-size: .85rem; color: var(--term-muted); }
+  .practice-skills { padding-bottom: 72px; }
+  .practice-record {
+    display: grid;
+    gap: 12px 24px;
+    padding: 20px 0;
+    border-top: 1px solid var(--term-border);
+    grid-template-columns: minmax(0, 2fr) minmax(0, .7fr) minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas: "title level tools evidence";
   }
-  .skill-matrix .skill-title h3 { margin-block: 6px; font-size: 1.3rem; font-weight: 700; }
+  .practice-record .skill-title small { color: var(--term-green); font-size: .74rem; }
+  .practice-record .skill-title h3 { margin-block: 6px; font-size: 1.2rem; font-weight: 700; }
+  .practice-record .skill-title p, .practice-record .skill-evidence { color: var(--term-muted); }
+  .practice-record .skill-level, .practice-record .skill-evidence, .practice-record .skill-tools span { font-size: .74rem; }
+  .practice-record .skill-tools span { border-color: var(--term-border); color: var(--term-blue); }
   @media (max-width: 850px) {
-    .skill-matrix .skill-record {
-      grid-template-columns: minmax(0, 1fr);
+    .practice-record {
+      grid-template-columns: 1fr;
       grid-template-areas: "title" "level" "tools" "evidence";
     }
   }

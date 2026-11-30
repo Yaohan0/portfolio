@@ -6,50 +6,26 @@ import { withBase } from '../utils/paths'
 const labs = (await getCollection('labs', ({ data }) => data.status.trim().toLowerCase() !== 'draft'))
   .sort((a, b) => a.data.order - b.data.order)
 ---
-<Layout title="Technical Work — Yaohan"><main class="section-page labs-page"><Navbar current="Labs" />
-  <header class="work-header">
+<Layout title="Technical Work — Yaohan" terminal>
+<Navbar current="Labs" theme="terminal" />
+<main class="terminal-shell section-page labs-page">
+  <header class="terminal-subpage-heading">
+    <p class="terminal-prompt" aria-hidden="true">~/work</p>
     <h1>Technical work<span>.</span></h1>
     <p>Coursework in endpoint hardening, enterprise networking and data reporting.</p>
   </header>
-  <section class="lab-index work-index" aria-label="Technical case studies">
+  <section class="case-study-index terminal-work-grid" aria-label="Technical case studies">
     {labs.map(({ data }) => (
-      <a class="work-row" href={withBase(`labs/${data.slug}/`)}>
-        <div>
-          <h2>{data.title}</h2>
-          <p>{data.description}</p>
-        </div>
-        <span>View case study <span aria-hidden="true">↗</span></span>
+      <a class="terminal-work-card" href={withBase(`labs/${data.slug}/`)}>
+        <h2>{data.title}</h2>
+        <p>{data.description}</p>
+        <span class="terminal-text-link">View case study <span aria-hidden="true">↗</span></span>
       </a>
     ))}
   </section>
 </main></Layout>
 
 <style>
-  .work-header {
-    max-width: 1400px;
-    margin-inline: auto;
-    padding: 135px 32px 36px;
-  }
-  .work-header h1 {
-    color: #e4f5ff;
-    font-size: clamp(2.75rem, 8vw, 6.5rem);
-    line-height: 1;
-    letter-spacing: -.07em;
-  }
-  .work-header h1 span { color: #82dcff; }
-  .work-header p, .work-row p { margin-top: 12px; color: #a5bfca; line-height: 1.6; }
-  .work-index { padding-top: 0; }
-  .work-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 12px 28px;
-    flex-wrap: wrap;
-    padding: 24px 0;
-    border-top: 1px solid #294651;
-    color: #e4f5ff;
-  }
-  .work-row h2 { font-size: clamp(1.25rem, 3vw, 1.8rem); font-weight: 650; }
-  .work-row > span { color: #82dcff; text-decoration: underline; text-underline-offset: 4px; }
-  .work-row:hover h2 { color: #82dcff; }
+  .case-study-index { padding-block: 28px 72px; }
+  .case-study-index h2 { font-size: 1.18rem; font-weight: 650; }
 </style>

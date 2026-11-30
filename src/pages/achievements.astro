@@ -5,20 +5,48 @@ import { getCollection } from 'astro:content'
 import { withBase } from '../utils/paths'
 const achievements=(await getCollection('achievements')).sort((a,b)=>a.data.order-b.data.order)
 ---
-<Layout title="Credentials & Achievements — Yaohan"><main class="section-page achievements-page"><Navbar current="Achievements" />
-  <header class="collection-hero award-hero"><p class="collection-kicker">◆ CERTIFICATIONS / AWARDS / RECOGNITION ◆</p><h1 class="credentials-title">Credentials</h1><div class="award-intro"><p>Verified certifications, competitions, academic recognition, and milestones that demonstrate consistent work and professional development.</p><strong>{String(achievements.length).padStart(2,'0')}</strong></div></header>
-  <section class="award-list">{achievements.map((item,index)=><a href={withBase(`achievements/${item.data.slug}`)} class="award-record">
-    <div class="award-seal"><span>{String(index+1).padStart(2,'0')}</span></div>
-    <div class="award-date">{item.data.date}<span>{item.data.type}</span></div>
-    <div class="award-copy"><p>RECORD / {item.data.status}</p><h2>{item.data.title}</h2><p>{item.data.description}</p></div>
-    {item.data.cover ? <img src={withBase(item.data.cover)} alt={item.data.title} loading="lazy" /> : <div class="award-monogram">YH</div>}
-    <span class="award-open">VIEW RECORD ↗</span></a>)}</section>
-</main></Layout>
+<Layout title="Credentials & Achievements — Yaohan" terminal>
+  <Navbar current="Achievements" theme="terminal" />
+  <main class="terminal-shell section-page achievements-page">
+    <header class="terminal-subpage-heading">
+      <p class="terminal-prompt" aria-hidden="true">~/credentials</p>
+      <h1>Credentials</h1>
+      <p>Academic recognition, competitions and awards.</p>
+    </header>
+    <section class="credential-list" aria-label="Credentials and achievements">
+      {achievements.map(({ data }) => (
+        <a href={withBase('achievements/' + data.slug + '/')} class="credential-record">
+          <div>
+            <p class="credential-date">{data.date}</p>
+            <h2>{data.title}</h2>
+            <p>{data.description}</p>
+            <span class="terminal-text-link">View record <span aria-hidden="true">↗</span></span>
+          </div>
+          {data.cover && <img src={withBase(data.cover)} alt="" loading="lazy" />}
+        </a>
+      ))}
+    </section>
+  </main>
+</Layout>
 
 <style>
-  .award-hero h1.credentials-title {
-    font-size: clamp(1.7rem, 10.6vw, 9rem);
-    letter-spacing: -.055em;
-    white-space: nowrap;
+  .credential-list { padding-block: 20px 65px; }
+  .credential-record {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 22px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--term-border);
+  }
+  .credential-record h2 { margin: 5px 0 8px; font-size: 1.25rem; font-weight: 650; }
+  .credential-record p { max-width: 70ch; color: var(--term-muted); line-height: 1.6; }
+  .credential-record .credential-date { color: var(--term-green); font: .78rem var(--term-mono); }
+  .credential-record img { width: min(29%, 195px); aspect-ratio: 4 / 3; object-fit: contain; background: var(--term-panel); border: 1px solid var(--term-border); border-radius: 6px; }
+  .credential-record .terminal-text-link { display: inline-block; margin-top: 12px; }
+  .credential-record:hover h2 { color: var(--term-green); }
+  @media (max-width: 510px) {
+    .credential-record { flex-direction: column; }
+    .credential-record img { width: min(195px, 100%); }
   }
 </style>
