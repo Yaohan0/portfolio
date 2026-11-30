@@ -33,8 +33,9 @@
   gap: 16px;
   font-family: var(--term-mono);
 }
-.terminal-brand { color: var(--term-text); font: 750 1.3rem var(--term-mono); }
-.terminal-brand span { color: var(--term-green); }
+.terminal-brand { display: inline-flex; flex: 0 0 auto; align-items: center; align-self: center; min-height: 44px; color: var(--term-green); }
+.terminal-brand svg { display: block; width: clamp(80px, 12vw, 112px); height: auto; }
+.terminal-brand:hover { color: var(--term-text); }
 .terminal-nav-links {
   display: flex;
   flex-wrap: wrap;

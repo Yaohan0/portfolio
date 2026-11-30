@@ -1,0 +1,122 @@
+---
+const semesters = [
+  {
+    id: 'ay2025-april',
+    label: 'AY 2025/2026 · April Semester',
+    gpa: '3.72',
+    results: [
+      ['CCF1C03', 'Cybersecurity Fundamentals', 2, 'B+'],
+      ['CIA1C07', 'Logic and Mathematics', 3, 'Distinction'],
+      ['CIA1C11', 'Data Visualisation and Analytics', 4, 'Distinction'],
+      ['CIT1C18', 'Computational Thinking', 4, 'B+'],
+      ['CIT1C19', 'User Experience and Interface Design', 3, 'B+'],
+      ['GTP1201', 'Career Readiness', 1, 'Pass'],
+      ['LSW1002', 'Sports & Wellness', 2, 'Pass'],
+    ],
+  },
+  {
+    id: 'ay2025-october',
+    label: 'AY 2025/2026 · October Semester',
+    gpa: '3.75',
+    results: [
+      ['CCF1C04', 'Network and Cloud Technology', 4, 'B+'],
+      ['CIA1C06', 'Database Application Development', 4, 'A'],
+      ['CIT1C14', 'Data Structures and Algorithms', 4, 'A'],
+      ['CIT1C21', 'Application Development Project', 4, 'B+'],
+      ['GTP1101', 'Leadership Fundamentals', 2, 'Pass'],
+      ['GTP1301', 'Current Issues & Critical Thinking', 3, 'Pass'],
+    ],
+  },
+  {
+    id: 'ay2026-april',
+    label: 'AY 2026/2027 · April Semester',
+    gpa: '3.63',
+    results: [
+      ['CCD2C03', 'Ethical Hacking and Intrusion Prevention', 4, 'A'],
+      ['CCD2C04', 'Forensics in Digital Security', 4, 'B+'],
+      ['CCD2C06', 'Servers Administration and Security', 4, 'B+'],
+      ['CCF2C06', 'Enterprise Networking', 4, 'Distinction'],
+      ['CTX1001', 'Effective Communication', 3, 'B'],
+      ['GTP1102', 'Leadership in Action', 1, 'Pass'],
+      ['INV1001', 'Innovation & Entrepreneurship', 2, 'Pass'],
+      ['TGS1002', 'Global Studies', 3, 'Pass'],
+    ],
+  },
+] as const
+---
+
+<section class="academic-transcript" id="academic-transcript" aria-labelledby="transcript-title" data-reveal>
+  <div class="terminal-section-heading">
+    <h2 id="transcript-title"><span aria-hidden="true">~/</span> Academic Transcript</h2>
+  </div>
+  <p class="programme">Diploma in Cybersecurity &amp; Digital Forensics · Temasek Polytechnic</p>
+  <dl class="transcript-stats">
+    <div><dt>Cumulative GPA</dt><dd>3.70</dd></div>
+    <div><dt>Credit units earned</dt><dd>65</dd></div>
+  </dl>
+  <p class="transcript-hint">Expand a semester to see its subjects and grades.</p>
+  {semesters.map(({ id, label, gpa, results }) => (
+    <details>
+      <summary>
+        <span id={id}>{label}</span>
+        <span class="semester-gpa">GPA {gpa}</span>
+        <span class="semester-chevron" aria-hidden="true"></span>
+      </summary>
+      <table aria-labelledby={id}>
+        <thead>
+          <tr><th scope="col">Subject</th><th scope="col">Credits</th><th scope="col">Grade</th></tr>
+        </thead>
+        <tbody>
+          {results.map(([code, subject, credits, grade]) => (
+            <tr>
+              <th scope="row">{subject}<span class="subject-code">{code}</span></th>
+              <td>{credits}</td>
+              <td class:list={['grade', { distinction: grade === 'Distinction' }]}>{grade}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </details>
+  ))}
+</section>
+
+<style>
+  .academic-transcript {
+    margin-bottom: 16px;
+    padding: clamp(16px, 3vw, 28px);
+    border: 1px solid var(--term-border);
+    border-radius: 8px;
+    background: var(--term-panel);
+    scroll-margin-top: 96px;
+  }
+  .programme, .transcript-hint { color: var(--term-muted); line-height: 1.55; }
+  .transcript-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+  .transcript-stats div { padding: 8px 12px; border: 1px solid var(--term-border); border-radius: 6px; }
+  dt { color: var(--term-muted); font: .75rem/1.4 var(--term-mono); }
+  dd { margin: 4px 0 0; color: var(--term-green); font: 650 1.35rem/1.3 var(--term-mono); }
+  .transcript-hint { margin-bottom: 8px; font-size: .85rem; }
+  details { border-top: 1px solid var(--term-border); }
+  summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto .65rem;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 12px 2px;
+    list-style: none;
+    cursor: pointer;
+    font-weight: 650;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { color: var(--term-blue); }
+  .semester-gpa { color: var(--term-green); font: .75rem/1.5 var(--term-mono); white-space: nowrap; }
+  .semester-chevron { width: 6px; height: 6px; border: solid var(--term-blue); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  details[open] .semester-chevron { transform: rotate(225deg); }
+  table { width: 100%; margin-bottom: 12px; border-collapse: collapse; text-align: left; font-size: .88rem; }
+  th, td { padding: 8px clamp(3px, 1.5vw, 12px); border-bottom: 1px solid var(--term-border); }
+  thead th, .subject-code { color: var(--term-muted); font: .72rem/1.5 var(--term-mono); }
+  tbody th { font-weight: 500; }
+  .subject-code { display: block; }
+  table :is(th, td):nth-child(2) { text-align: center; }
+  .grade { font-family: var(--term-mono); font-size: .78rem; }
+  .distinction { color: var(--term-green); }
+</style>
