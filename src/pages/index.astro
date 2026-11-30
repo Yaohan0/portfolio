@@ -22,7 +22,7 @@ const caseStudies = (await getCollection('labs', ({ data }) =>
 )).sort((a, b) => a.data.order - b.data.order)
 ---
 
-<Layout title="Yaohan — Cybersecurity Portfolio" terminal>
+<Layout title="Yaohan — Cybersecurity Portfolio" description="Yaohan Wang is a Cybersecurity & Digital Forensics diploma student at Temasek Polytechnic, with interests in ethical hacking, secure systems and digital forensics." terminal>
   <Navbar current="Home" theme="terminal" />
   <main class="terminal-home">
     <section class="terminal-hero-home" aria-labelledby="hero-title">
@@ -69,7 +69,7 @@ const caseStudies = (await getCollection('labs', ({ data }) =>
         </figure>
         <TerminalPanel title="bio.txt">
           <p class="terminal-prompt"><span aria-hidden="true">$</span> cat bio.txt</p>
-          <p>I’m curious about how networks work, how investigators piece together digital evidence, and what I can build with Python. Outside class, I train and compete with TP Kayak Racing and unwind with a few rounds of Brawl Stars.</p>
+          <p>I’m pursuing a Diploma in Cybersecurity &amp; Digital Forensics at Temasek Polytechnic. I’m building a foundation in networking, digital forensics, ethical hacking and secure system administration, and applying what I learn through Capture-the-Flag competitions and personal projects. My long-term goal is to work as an ethical hacker and help organisations identify weaknesses and improve their defences.</p>
           <div class="terminal-actions">
             <a class="terminal-text-link" href={withBase('about/')}>Read more about me <span aria-hidden="true">↗</span></a>
             <a class="terminal-text-link" href={withBase('skills/')}>Explore my skills <span aria-hidden="true">↗</span></a>

@@ -4,15 +4,22 @@ import Navbar from '../components/Navbar.astro'
 import { withBase } from '../utils/paths'
 ---
 
-<Layout title="More about me — Yaohan" description="Yaohan Wang’s interests, kayak racing, NCC Sea leadership and CTF experience." terminal>
+<Layout title="More about me — Yaohan" description="Yaohan Wang’s professional profile, cybersecurity career goals and experience in CTF competitions, kayak racing and NCC Sea." terminal>
   <Navbar current="About" theme="terminal" />
   <main class="section-page about-page">
     <div class="terminal-shell about-content">
       <header class="terminal-subpage-heading">
         <p class="terminal-prompt" aria-hidden="true">~/about</p>
         <h1>More about me<span>.</span></h1>
-        <p>I’m a Cybersecurity &amp; Digital Forensics student at Temasek Polytechnic. I enjoy working through problems with other people, whether I’m investigating a security challenge or trying to get four paddlers into the same rhythm.</p>
       </header>
+
+      <section class="professional-bio" aria-labelledby="bio-title">
+        <h2 id="bio-title">Professional profile</h2>
+        <p>I’m pursuing a Diploma in Cybersecurity &amp; Digital Forensics at Temasek Polytechnic, where I’m developing my skills in networking, digital forensics, ethical hacking and secure system administration. I’m working towards a career in ethical hacking, helping organisations identify security weaknesses and improve their defences.</p>
+        <p>I take ownership of my responsibilities, manage my time carefully and communicate clearly when working with others. I put those habits into practice in coursework, Capture-the-Flag competitions and personal cybersecurity projects. When I encounter an unfamiliar problem, I break it down, test my assumptions and document what I find.</p>
+        <p>My interests also include programming, UX/UI design, data analytics and 3D modelling with Blender. I enjoy seeing how technical decisions affect the people who use what I build. Outside technology, basketball and kayak racing have taught me to stay disciplined, work with teammates and perform under pressure.</p>
+        <p>I’m looking for opportunities to learn from experienced cybersecurity professionals and contribute to their work. If you share an interest in security or technology, I’d be happy to connect. <a href="https://www.linkedin.com/in/yaohan-wang-a22951363/" target="_blank" rel="noreferrer">Find me on LinkedIn <span aria-hidden="true">↗</span></a></p>
+      </section>
 
       <div class="about-stories">
         <section id="kayak-racing">
@@ -53,6 +60,9 @@ import { withBase } from '../utils/paths'
   }
   section { border: 1px solid var(--term-border); border-radius: 8px; background: var(--term-panel); padding: 22px; }
   h2 { margin-bottom: 10px; font: 650 1.05rem var(--term-mono); }
+  .professional-bio { margin-bottom: 20px; }
+  .professional-bio p + p { margin-top: 12px; }
+  .professional-bio p a { display: inline; }
   section a {
     display: inline-block;
     margin-top: 14px;
