@@ -3,6 +3,36 @@ import Layout from '../layouts/Layout.astro'
 import Navbar from '../components/Navbar.astro'
 import ResumeTimeline from '../components/ResumeTimeline.astro'
 import { withBase } from '../utils/paths'
+
+const photoStories = [
+  {
+    id: 'kayak-racing',
+    title: 'TP Kayak Racing',
+    result: 'POL-ITE · 3rd place',
+    description: 'My four-person K4 crew placed third at POL-ITE. Training together taught me to adjust my stroke timing based on feedback and hold a steady pace with my teammates. I’ve also represented Temasek Polytechnic at ITCC and Pesta Sukan.',
+    photos: [
+      { file: 'pol-ite-k4-crew.png', width: 1182, height: 750, alt: 'Four teammates seated in a red and yellow racing kayak', caption: 'Temasek Polytechnic’s K4 crew' },
+      { file: 'pol-ite-k4-race.png', width: 1230, height: 680, alt: 'K4 crew paddling in sync past a lane marker', caption: 'On the course at POL-ITE' },
+    ],
+    link: { href: withBase('achievements/outstanding-sports-team/'), label: 'Outstanding Sports Team Award' },
+  },
+  {
+    id: 'ncc-sea',
+    title: 'NCC Sea Staff Sergeant',
+    result: 'Navigation Challenge · Team Overall Champion',
+    description: 'My NCC Sea team won the 2023 Mini Kayaking Expedition / Navigation Challenge. As a Staff Sergeant, I also coached junior cadets in naval knowledge and ropework, adapting my demonstrations and feedback to help them prepare for unit activities.',
+    photos: [
+      { file: 'ncc-sea-navigation-team.png', width: 1057, height: 712, alt: 'NCC Sea teammates holding medals and the team award', caption: 'NCC Sea Navigation Challenge team' },
+      { file: 'ncc-sea-navigation-plaque.png', width: 655, height: 715, alt: 'National Cadet Corps Navigation Challenge plaque reading Team Overall Champion', caption: 'Team Overall Champion plaque' },
+    ],
+  },
+]
+
+const completedCtfs = [
+  { name: 'SCTF', result: '1st place' },
+  ...['Whitehacks', 'EXPCalibur', 'Cyberleague', 'Gryphons', 'Singapore Information League (SIL)', 'Lag and Crash'].map((name) => ({ name, result: 'Participation' })),
+]
+const upcomingCtfs = ['SparkCTF', 'BlahajCTF']
 ---
 
 <Layout title="More about me — Yaohan" description="Yaohan Wang’s professional profile, cybersecurity career goals and experience in CTF competitions, kayak racing and NCC Sea." terminal>
@@ -25,21 +55,47 @@ import { withBase } from '../utils/paths'
       <ResumeTimeline />
 
       <div class="about-stories">
-        <section id="kayak-racing" data-reveal>
-          <h2>TP Kayak Racing</h2>
-          <p>In a four-person K4 crew, I adjust my stroke timing based on feedback and work with my teammates to keep a consistent pace. I’ve represented Temasek Polytechnic at POL-ITE, ITCC and Pesta Sukan.</p>
-          <a href={withBase('achievements/outstanding-sports-team/')}>Outstanding Sports Team Award <span aria-hidden="true">↗</span></a>
+        <section id="ctf-competition" aria-labelledby="ctf-title" data-reveal>
+          <h2 id="ctf-title">Capture-the-Flag competitions</h2>
+          <p>At SieberrsecCTF 7.0, my team placed first in the Pre-University category. We divided the challenges, shared findings and checked uncertain solutions before submitting.</p>
+          <div class="ctf-groups">
+            <div>
+              <h3>Past competitions</h3>
+              <ul class="ctf-list" role="list">
+                {completedCtfs.map(({ name, result }) => (
+                  <li><span>{name}</span><span class:list={['ctf-status', { 'ctf-win': result === '1st place' }]}>{result}</span></li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3>Upcoming competitions</h3>
+              <ul class="ctf-list" role="list">
+                {upcomingCtfs.map((name) => (
+                  <li><span>{name}</span><span class="ctf-status">Upcoming</span></li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </section>
 
-        <section id="ncc-sea" data-reveal="1">
-          <h2>NCC Sea Staff Sergeant</h2>
-          <p>I trained junior cadets in naval knowledge and ropework. I broke techniques into smaller steps, demonstrated them and adapted my feedback to help each cadet prepare for unit activities.</p>
-        </section>
-
-        <section id="ctf-competition" data-reveal>
-          <h2>SieberrsecCTF 7.0</h2>
-          <p>My team placed first in the Pre-University category. We divided the challenges, shared findings and checked uncertain solutions before submitting. I learned to change my approach when the evidence pointed in a different direction.</p>
-        </section>
+        {photoStories.map(({ id, title, result, description, photos, link }) => (
+          <section id={id} aria-labelledby={`${id}-title`} data-reveal>
+            <h2 id={`${id}-title`}>{title}</h2>
+            <p class="story-result">{result}</p>
+            <p>{description}</p>
+            <div class="story-gallery">
+              {photos.map(({ file, width, height, alt, caption }) => (
+                <figure>
+                  <a class="story-photo" href={withBase(`hobbies/${file}`)} aria-label={`View full image: ${caption}`}>
+                    <img src={withBase(`hobbies/${file}`)} {width} {height} {alt} loading="lazy" decoding="async" />
+                  </a>
+                  <figcaption>{caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+            {link && <a href={link.href}>{link.label} <span aria-hidden="true">↗</span></a>}
+          </section>
+        ))}
 
         <section id="gaming" data-reveal="1">
           <h2>Gaming</h2>
@@ -58,9 +114,9 @@ import { withBase } from '../utils/paths'
   p { max-width: 65ch; color: var(--term-muted); line-height: 1.7; }
   .about-stories {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
     gap: 16px;
   }
+  .about-stories section { scroll-margin-top: 96px; }
   section { border: 1px solid var(--term-border); border-radius: 8px; background: var(--term-panel); padding: 22px; }
   h2 { margin-bottom: 10px; font: 650 1.05rem var(--term-mono); }
   .professional-bio { margin-bottom: 20px; }
@@ -72,5 +128,38 @@ import { withBase } from '../utils/paths'
     color: var(--term-blue);
     text-decoration: underline;
     text-underline-offset: 4px;
+  }
+  .story-result {
+    margin-bottom: 8px;
+    color: var(--term-green);
+    font: 650 .8rem/1.6 var(--term-mono);
+  }
+  .story-gallery, .ctf-groups {
+    display: grid;
+    gap: 16px;
+    margin-top: 18px;
+  }
+  .story-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .story-gallery figure { margin: 0; min-width: 0; }
+  .story-photo {
+    display: block;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 6px;
+    border: 1px solid var(--term-border);
+    background: rgba(0, 0, 0, .24);
+  }
+  .story-photo:hover, .story-photo:focus-visible { border-color: var(--term-blue); }
+  .story-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
+  figcaption { padding-top: 7px; color: var(--term-muted); font: .78rem/1.5 var(--term-mono); }
+  .ctf-groups { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 20px 28px; }
+  .ctf-groups h3 { margin-bottom: 6px; color: var(--term-muted); font: 650 .8rem/1.5 var(--term-mono); }
+  .ctf-list { margin: 0; padding: 0; list-style: none; }
+  .ctf-list li { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap; border-top: 1px solid var(--term-border); padding: 8px 0; }
+  .ctf-status { color: var(--term-muted); font: .75rem/1.5 var(--term-mono); }
+  .ctf-win { color: var(--term-green); font-weight: 650; }
+  @media (max-width: 640px) {
+    .story-gallery, .ctf-groups { grid-template-columns: minmax(0, 1fr); }
+    .story-photo img { aspect-ratio: auto; }
   }
 </style>
