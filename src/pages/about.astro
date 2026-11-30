@@ -10,9 +10,27 @@ const photoStories = [
     title: 'TP Kayak Racing',
     result: 'POL-ITE · 3rd place',
     description: 'My four-person K4 crew placed third at POL-ITE. Training together taught me to adjust my stroke timing based on feedback and hold a steady pace with my teammates. I’ve also represented Temasek Polytechnic at ITCC and Pesta Sukan.',
-    photos: [
-      { file: 'pol-ite-k4-crew.png', width: 1182, height: 750, alt: 'Four teammates seated in a red and yellow racing kayak', caption: 'Temasek Polytechnic’s K4 crew' },
-      { file: 'pol-ite-k4-race.png', width: 1230, height: 680, alt: 'K4 crew paddling in sync past a lane marker', caption: 'On the course at POL-ITE' },
+    photoGroups: [
+      {
+        label: 'POL-ITE',
+        photos: [
+          { file: 'pol-ite-k4-crew.png', width: 1182, height: 750, alt: 'Four teammates seated in a red and yellow racing kayak', caption: 'Temasek Polytechnic’s K4 crew' },
+          { file: 'pol-ite-k4-race.png', width: 1230, height: 680, alt: 'K4 crew paddling in sync past a lane marker', caption: 'On the course at POL-ITE' },
+        ],
+      },
+      {
+        label: 'ITCC',
+        photos: [
+          { file: 'itcc-kayak-race.png', width: 1570, height: 1405, alt: 'Yaohan wearing a red singlet and paddling a red and white kayak', caption: 'Racing at ITCC' },
+        ],
+      },
+      {
+        label: 'Pesta Sukan',
+        photos: [
+          { file: 'pesta-sukan-kayak-buoy.png', width: 2072, height: 1035, alt: 'Yaohan looking over his shoulder from a red kayak near a yellow buoy', caption: 'On the course at Pesta Sukan' },
+          { file: 'pesta-sukan-kayak-race.png', width: 1915, height: 1165, alt: 'Yaohan paddling a red kayak alongside another racer in a white kayak', caption: 'Racing side by side at Pesta Sukan' },
+        ],
+      },
     ],
     link: { href: withBase('achievements/outstanding-sports-team/'), label: 'Outstanding Sports Team Award' },
   },
@@ -21,10 +39,12 @@ const photoStories = [
     title: 'NCC Sea Staff Sergeant',
     result: 'Navigation Challenge · Team Overall Champion',
     description: 'My NCC Sea team won the 2023 Mini Kayaking Expedition / Navigation Challenge. As a Staff Sergeant, I also coached junior cadets in naval knowledge and ropework, adapting my demonstrations and feedback to help them prepare for unit activities.',
-    photos: [
-      { file: 'ncc-sea-navigation-team.png', width: 1057, height: 712, alt: 'NCC Sea teammates holding medals and the team award', caption: 'NCC Sea Navigation Challenge team' },
-      { file: 'ncc-sea-navigation-plaque.png', width: 655, height: 715, alt: 'National Cadet Corps Navigation Challenge plaque reading Team Overall Champion', caption: 'Team Overall Champion plaque' },
-    ],
+    photoGroups: [{
+      photos: [
+        { file: 'ncc-sea-navigation-team.png', width: 1057, height: 712, alt: 'NCC Sea teammates holding medals and the team award', caption: 'NCC Sea Navigation Challenge team' },
+        { file: 'ncc-sea-navigation-plaque.png', width: 655, height: 715, alt: 'National Cadet Corps Navigation Challenge plaque reading Team Overall Champion', caption: 'Team Overall Champion plaque' },
+      ],
+    }],
   },
 ]
 
@@ -78,19 +98,26 @@ const upcomingCtfs = ['SparkCTF', 'BlahajCTF']
           </div>
         </section>
 
-        {photoStories.map(({ id, title, result, description, photos, link }) => (
+        {photoStories.map(({ id, title, result, description, photoGroups, link }) => (
           <section id={id} aria-labelledby={`${id}-title`} data-reveal>
             <h2 id={`${id}-title`}>{title}</h2>
             <p class="story-result">{result}</p>
             <p>{description}</p>
-            <div class="story-gallery">
-              {photos.map(({ file, width, height, alt, caption }) => (
-                <figure>
-                  <a class="story-photo" href={withBase(`hobbies/${file}`)} aria-label={`View full image: ${caption}`}>
-                    <img src={withBase(`hobbies/${file}`)} {width} {height} {alt} loading="lazy" decoding="async" />
-                  </a>
-                  <figcaption>{caption}</figcaption>
-                </figure>
+            <div class:list={['story-photo-groups', { 'event-photo-groups': photoGroups.length > 1 }]}>
+              {photoGroups.map(({ label, photos }) => (
+                <div class:list={['story-photo-group', { 'photo-pair': photos.length > 1 }]}>
+                  {label && <h3>{label}</h3>}
+                  <div class:list={['story-gallery', { 'single-photo': photos.length === 1 }]}>
+                    {photos.map(({ file, width, height, alt, caption }) => (
+                      <figure>
+                        <a class="story-photo" href={withBase(`hobbies/${file}`)} aria-label={`View full image: ${caption}`}>
+                          <img src={withBase(`hobbies/${file}`)} {width} {height} {alt} loading="lazy" decoding="async" />
+                        </a>
+                        <figcaption>{caption}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                </div>
               ))}
             </div>
             {link && <a href={link.href}>{link.label} <span aria-hidden="true">↗</span></a>}
@@ -134,13 +161,23 @@ const upcomingCtfs = ['SparkCTF', 'BlahajCTF']
     color: var(--term-green);
     font: 650 .8rem/1.6 var(--term-mono);
   }
-  .story-gallery, .ctf-groups {
+  .story-photo-groups, .story-gallery, .ctf-groups {
     display: grid;
     gap: 16px;
+  }
+  .story-photo-groups, .ctf-groups {
     margin-top: 18px;
   }
+  .story-photo-group { min-width: 0; }
+  .story-photo-group h3 { margin-bottom: 8px; color: var(--term-blue); font: 650 .85rem/1.5 var(--term-mono); }
   .story-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .story-gallery figure { margin: 0; min-width: 0; }
+  @media (min-width: 761px) {
+    .event-photo-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .event-photo-groups > :first-child { grid-column: 1 / -1; }
+    .event-photo-groups > .photo-pair:not(:first-child) { grid-column: span 2; }
+    .story-gallery.single-photo { grid-template-columns: minmax(0, 1fr); }
+  }
   .story-photo {
     display: block;
     margin: 0;
