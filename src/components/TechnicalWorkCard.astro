@@ -1,0 +1,31 @@
+---
+import { getWorkModules, isHighlightedGrade, type WorkSummary } from '../utils/technical-work'
+
+interface Props {
+  work: WorkSummary
+  href?: string
+  heading?: 'h2' | 'h3'
+  reveal?: number
+}
+
+const { work, href, heading: Heading = 'h2', reveal } = Astro.props
+const Card = href ? 'a' : 'article'
+const modules = getWorkModules(work.moduleCodes)
+const highlights = modules.filter(({ grade }) => isHighlightedGrade(grade))
+---
+
+<Card href={href} class:list={['terminal-work-card', { 'terminal-work-card--gold': highlights.length > 0 }]} data-reveal={reveal}>
+  {modules.length > 0 && (
+    <ul class="terminal-work-modules" role="list" aria-label="Academic modules">
+      {modules.map(({ subject, grade }) => (
+        <li>
+          <span>{subject}</span>
+          {isHighlightedGrade(grade) && <span class="terminal-work-grade">Module grade: {grade}</span>}
+        </li>
+      ))}
+    </ul>
+  )}
+  <Heading>{work.title}</Heading>
+  <p>{work.description}</p>
+  {href && <span class="terminal-text-link">View case study <span aria-hidden="true">↗</span></span>}
+</Card>

@@ -1,10 +1,17 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import Navbar from '../components/Navbar.astro'
+import TechnicalWorkCard from '../components/TechnicalWorkCard.astro'
 import { getCollection } from 'astro:content'
 import { withBase } from '../utils/paths'
+import { coursework, hasHighlightedModule, summariseCaseStudy, type WorkSummary } from '../utils/technical-work'
 const labs = (await getCollection('labs', ({ data }) => data.status.trim().toLowerCase() !== 'draft'))
   .sort((a, b) => a.data.order - b.data.order)
+const projects: (WorkSummary & { href?: string })[] = [
+  ...labs.map(({ data }) => ({ ...summariseCaseStudy(data), href: withBase(`labs/${data.slug}/`) })),
+  ...coursework,
+]
+projects.sort((a, b) => Number(hasHighlightedModule(b)) - Number(hasHighlightedModule(a)))
 ---
 <Layout title="Technical Work — Yaohan" terminal>
 <Navbar current="Labs" theme="terminal" />
@@ -12,20 +19,19 @@ const labs = (await getCollection('labs', ({ data }) => data.status.trim().toLow
   <header class="terminal-subpage-heading" data-reveal>
     <p class="terminal-prompt" aria-hidden="true">~/work</p>
     <h1>Technical work<span>.</span></h1>
-    <p>Coursework in endpoint hardening, enterprise networking and data reporting.</p>
+    <p>Projects in cybersecurity, networking, software design and data analytics. Each card explains what I worked on and how I approached it.</p>
+    <p class="work-grade-key"><span aria-hidden="true"></span> Gold outlines mark an A or Distinction in a related module. <a href={withBase('about/#academic-transcript')}>See academic transcript</a>.</p>
   </header>
-  <section class="case-study-index terminal-work-grid" aria-label="Technical case studies">
-    {labs.map(({ data }, index) => (
-      <a class="terminal-work-card" href={withBase(`labs/${data.slug}/`)} data-reveal={index % 3}>
-        <h2>{data.title}</h2>
-        <p>{data.description}</p>
-        <span class="terminal-text-link">View case study <span aria-hidden="true">↗</span></span>
-      </a>
+  <section class="case-study-index terminal-work-grid" aria-label="Projects and case studies">
+    {projects.map((work, index) => (
+      <TechnicalWorkCard work={work} href={work.href} reveal={index % 3} />
     ))}
   </section>
 </main></Layout>
 
 <style>
   .case-study-index { padding-block: 28px 72px; }
-  .case-study-index h2 { font-size: 1.18rem; font-weight: 650; }
+  .work-grade-key { font-size: .88rem; }
+  .work-grade-key > span { display: inline-block; width: .78rem; height: .78rem; margin-right: .3em; border: 1px solid var(--term-gold); border-radius: 2px; vertical-align: -.05em; }
+  .work-grade-key a { color: var(--term-blue); text-decoration: underline; text-underline-offset: .2em; }
 </style>

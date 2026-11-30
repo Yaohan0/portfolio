@@ -2,8 +2,10 @@
 import Layout from '../layouts/Layout.astro'
 import Navbar from '../components/Navbar.astro'
 import TerminalPanel from '../components/TerminalPanel.astro'
+import TechnicalWorkCard from '../components/TechnicalWorkCard.astro'
 import { getCollection } from 'astro:content'
 import { withBase } from '../utils/paths'
+import { summariseCaseStudy } from '../utils/technical-work'
 
 const profileEntries = (await getCollection('profile')).sort((a, b) => a.data.order - b.data.order)
 const profile = profileEntries[0]?.data ?? {
@@ -86,11 +88,7 @@ const caseStudies = (await getCollection('labs', ({ data }) =>
       </div>
       <div class="terminal-work-grid">
         {caseStudies.map(({ data }, index) => (
-          <a class="terminal-work-card" href={withBase('labs/' + data.slug + '/')} data-reveal={index % 3}>
-            <h3>{data.title}</h3>
-            <p>{data.description}</p>
-            <span class="terminal-text-link">View case study <span aria-hidden="true">↗</span></span>
-          </a>
+          <TechnicalWorkCard work={summariseCaseStudy(data)} href={withBase('labs/' + data.slug + '/')} heading="h3" reveal={index % 3} />
         ))}
       </div>
     </section>
