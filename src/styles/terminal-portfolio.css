@@ -78,6 +78,10 @@
 .ascii-art canvas { visibility: hidden; }
 .ascii-art.ascii-ready img { opacity: .1; }
 .ascii-art.ascii-ready canvas { visibility: visible; }
+@media (prefers-reduced-motion: no-preference) {
+  .ascii-art.ascii-ready canvas { animation: ascii-fade-in 600ms ease-out both; }
+  @keyframes ascii-fade-in { from { opacity: 0; } to { opacity: 1; } }
+}
 .terminal-location {
   position: absolute;
   inset: 19px 0 auto auto;
@@ -126,6 +130,22 @@
   letter-spacing: -.062em;
 }
 .terminal-home h1 span { color: var(--term-green); }
+.terminal-typed-name { display: inline-grid; }
+.terminal-typed-name > span { grid-area: 1 / 1; }
+.terminal-typed-name [data-type-output] { display: none; justify-self: start; }
+.terminal-typed-name.is-typing [data-type-source] { opacity: 0; }
+.terminal-typed-name.is-typing [data-type-output] { display: inline; }
+.terminal-typed-name.is-typing [data-type-output]::after {
+  content: '';
+  display: inline-block;
+  height: .76em;
+  margin-left: .06em;
+  border-left: 2px solid currentColor;
+}
+@media (prefers-reduced-motion: reduce) {
+  .terminal-typed-name.is-typing [data-type-source] { opacity: 1; }
+  .terminal-typed-name.is-typing [data-type-output] { display: none; }
+}
 .terminal-role { color: var(--term-muted); font: clamp(.85rem, 1.8vw, 1rem)/1.8 var(--term-mono); }
 .terminal-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 23px; margin-top: 22px; }
 .terminal-button, .terminal-text-link { font: 650 .8rem/1.45 var(--term-mono); }

@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import Navbar from '../components/Navbar.astro'
+import ResumeTimeline from '../components/ResumeTimeline.astro'
 import { withBase } from '../utils/paths'
 ---
 
@@ -8,12 +9,12 @@ import { withBase } from '../utils/paths'
   <Navbar current="About" theme="terminal" />
   <main class="section-page about-page">
     <div class="terminal-shell about-content">
-      <header class="terminal-subpage-heading">
+      <header class="terminal-subpage-heading" data-reveal>
         <p class="terminal-prompt" aria-hidden="true">~/about</p>
         <h1>More about me<span>.</span></h1>
       </header>
 
-      <section class="professional-bio" aria-labelledby="bio-title">
+      <section class="professional-bio" aria-labelledby="bio-title" data-reveal>
         <h2 id="bio-title">Professional profile</h2>
         <p>I’m pursuing a Diploma in Cybersecurity &amp; Digital Forensics at Temasek Polytechnic, where I’m developing my skills in networking, digital forensics, ethical hacking and secure system administration. I’m working towards a career in ethical hacking, helping organisations identify security weaknesses and improve their defences.</p>
         <p>I take ownership of my responsibilities, manage my time carefully and communicate clearly when working with others. I put those habits into practice in coursework, Capture-the-Flag competitions and personal cybersecurity projects. When I encounter an unfamiliar problem, I break it down, test my assumptions and document what I find.</p>
@@ -21,24 +22,26 @@ import { withBase } from '../utils/paths'
         <p>I’m looking for opportunities to learn from experienced cybersecurity professionals and contribute to their work. If you share an interest in security or technology, I’d be happy to connect. <a href="https://www.linkedin.com/in/yaohan-wang-a22951363/" target="_blank" rel="noreferrer">Find me on LinkedIn <span aria-hidden="true">↗</span></a></p>
       </section>
 
+      <ResumeTimeline />
+
       <div class="about-stories">
-        <section id="kayak-racing">
+        <section id="kayak-racing" data-reveal>
           <h2>TP Kayak Racing</h2>
           <p>In a four-person K4 crew, I adjust my stroke timing based on feedback and work with my teammates to keep a consistent pace. I’ve represented Temasek Polytechnic at POL-ITE, ITCC and Pesta Sukan.</p>
           <a href={withBase('achievements/outstanding-sports-team/')}>Outstanding Sports Team Award <span aria-hidden="true">↗</span></a>
         </section>
 
-        <section id="ncc-sea">
+        <section id="ncc-sea" data-reveal="1">
           <h2>NCC Sea Staff Sergeant</h2>
           <p>I trained junior cadets in naval knowledge and ropework. I broke techniques into smaller steps, demonstrated them and adapted my feedback to help each cadet prepare for unit activities.</p>
         </section>
 
-        <section id="ctf-competition">
+        <section id="ctf-competition" data-reveal>
           <h2>SieberrsecCTF 7.0</h2>
           <p>My team placed first in the Pre-University category. We divided the challenges, shared findings and checked uncertain solutions before submitting. I learned to change my approach when the evidence pointed in a different direction.</p>
         </section>
 
-        <section id="gaming">
+        <section id="gaming" data-reveal="1">
           <h2>Gaming</h2>
           <p>I like playing Brawl Stars in my downtime. I enjoy trying different brawlers and figuring out how to adapt to the map and the team I’m playing with.</p>
         </section>

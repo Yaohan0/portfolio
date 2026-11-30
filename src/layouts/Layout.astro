@@ -51,6 +51,9 @@ const socialImage = new URL(withBase('og.png'), Astro.site ?? Astro.url.origin)
 
   <body class:list={[{ 'terminal-portfolio': terminal }]}>
     <slot />
+    <script>
+      import '../scripts/terminal-motion'
+    </script>
 
     <script is:inline data-astro-rerun>
       (() => {

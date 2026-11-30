@@ -47,7 +47,7 @@ const caseStudies = (await getCollection('labs', ({ data }) =>
         <div class="hero-terminal">
           <TerminalPanel title="~/portfolio">
             <p class="terminal-prompt"><span aria-hidden="true">$</span> whoami</p>
-            <h1 id="hero-title">Hi, I’m <span>{profile.name}.</span></h1>
+            <h1 id="hero-title">Hi, I’m <span class="terminal-typed-name" data-type-name><span data-type-source>{profile.name}.</span><span data-type-output aria-hidden="true"></span></span></h1>
             <p class="terminal-role">{profile.role}<br />Temasek Polytechnic</p>
             <div class="terminal-actions">
               <a class="terminal-button" href="#records">View technical work <span aria-hidden="true">↘</span></a>
@@ -59,10 +59,10 @@ const caseStudies = (await getCollection('labs', ({ data }) =>
     </section>
 
     <section id="about" class="terminal-shell terminal-section" aria-labelledby="home-about-title">
-      <div class="terminal-section-heading">
+      <div class="terminal-section-heading" data-reveal>
         <h2 id="home-about-title"><span aria-hidden="true">~/</span> About me</h2>
       </div>
-      <div class="terminal-biography">
+      <div class="terminal-biography" data-reveal="1">
         <figure>
           <img src={photo} alt={profile.name + ' kayaking at Pesta Sukan'} loading="lazy" decoding="async" />
           <figcaption>TP Kayak Racing · Pesta Sukan 2026</figcaption>
@@ -72,6 +72,7 @@ const caseStudies = (await getCollection('labs', ({ data }) =>
           <p>I’m pursuing a Diploma in Cybersecurity &amp; Digital Forensics at Temasek Polytechnic. I’m building a foundation in networking, digital forensics, ethical hacking and secure system administration, and applying what I learn through Capture-the-Flag competitions and personal projects. My long-term goal is to work as an ethical hacker and help organisations identify weaknesses and improve their defences.</p>
           <div class="terminal-actions">
             <a class="terminal-text-link" href={withBase('about/')}>Read more about me <span aria-hidden="true">↗</span></a>
+            <a class="terminal-text-link" href={withBase('about/#timeline')}>Résumé timeline <span aria-hidden="true">↗</span></a>
             <a class="terminal-text-link" href={withBase('skills/')}>Explore my skills <span aria-hidden="true">↗</span></a>
           </div>
         </TerminalPanel>
@@ -79,13 +80,13 @@ const caseStudies = (await getCollection('labs', ({ data }) =>
     </section>
 
     <section id="records" class="terminal-shell terminal-section" aria-labelledby="work-title">
-      <div class="terminal-section-heading">
+      <div class="terminal-section-heading" data-reveal>
         <h2 id="work-title"><span aria-hidden="true">~/</span> Selected work</h2>
         <a class="terminal-text-link" href={withBase('labs/')}>All technical work <span aria-hidden="true">↗</span></a>
       </div>
       <div class="terminal-work-grid">
-        {caseStudies.map(({ data }) => (
-          <a class="terminal-work-card" href={withBase('labs/' + data.slug + '/')}>
+        {caseStudies.map(({ data }, index) => (
+          <a class="terminal-work-card" href={withBase('labs/' + data.slug + '/')} data-reveal={index % 3}>
             <h3>{data.title}</h3>
             <p>{data.description}</p>
             <span class="terminal-text-link">View case study <span aria-hidden="true">↗</span></span>
@@ -94,7 +95,7 @@ const caseStudies = (await getCollection('labs', ({ data }) =>
       </div>
     </section>
 
-    <footer id="contact" class="terminal-shell terminal-section terminal-contact">
+    <footer id="contact" class="terminal-shell terminal-section terminal-contact" data-reveal>
       <div class="terminal-section-heading"><h2><span aria-hidden="true">~/</span> Contact</h2></div>
       <p>Open to conversations about cybersecurity, digital forensics and practical IT work.</p>
       <div class="terminal-actions">

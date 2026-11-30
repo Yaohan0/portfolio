@@ -47,7 +47,7 @@ const coursework = [
 <Layout title="Technical Skills — Yaohan" terminal>
   <Navbar current="Skills" theme="terminal" />
   <main class="section-page skills-page">
-    <header class="terminal-shell terminal-subpage-heading">
+    <header class="terminal-shell terminal-subpage-heading" data-reveal>
       <p class="terminal-prompt" aria-hidden="true">~/skills</p>
       <h1>Technical skills<span>.</span></h1>
       <p>My Temasek Polytechnic coursework spans Python, interface design, data analytics, networking, digital forensics and cybersecurity.</p>
@@ -56,8 +56,8 @@ const coursework = [
     <section class="terminal-shell coursework" aria-labelledby="coursework-title">
       <h2 id="coursework-title">Coursework</h2>
       <div class="coursework-grid">
-        {coursework.map(({ area, modules }) => (
-          <section class="subject-area">
+        {coursework.map(({ area, modules }, index) => (
+          <section class="subject-area" data-reveal={index % 2}>
             <h3>{area}</h3>
             <dl>
               {modules.map(({ code, name, detail }) => (
@@ -76,7 +76,7 @@ const coursework = [
       <section class="terminal-shell practice-skills" aria-labelledby="practised-title">
         <h2 id="practised-title">Skills in practice</h2>
         {skills.map(({ data: skill }) => (
-          <article class="practice-record">
+          <article class="practice-record" data-reveal>
             <div class="skill-title">
               <small>{skill.category}</small>
               <h3>{skill.name}</h3>

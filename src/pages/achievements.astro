@@ -8,14 +8,14 @@ const achievements=(await getCollection('achievements')).sort((a,b)=>a.data.orde
 <Layout title="Credentials & Achievements — Yaohan" terminal>
   <Navbar current="Achievements" theme="terminal" />
   <main class="terminal-shell section-page achievements-page">
-    <header class="terminal-subpage-heading">
+    <header class="terminal-subpage-heading" data-reveal>
       <p class="terminal-prompt" aria-hidden="true">~/credentials</p>
       <h1>Credentials</h1>
       <p>Academic recognition, competitions and awards.</p>
     </header>
     <section class="credential-list" aria-label="Credentials and achievements">
       {achievements.map(({ data }) => (
-        <a href={withBase('achievements/' + data.slug + '/')} class="credential-record">
+        <a href={withBase('achievements/' + data.slug + '/')} class="credential-record" data-reveal>
           <div>
             <p class="credential-date">{data.date}</p>
             <h2>{data.title}</h2>
