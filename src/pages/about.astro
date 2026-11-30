@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro'
 import Navbar from '../components/Navbar.astro'
 import AcademicTranscript from '../components/AcademicTranscript.astro'
-import ResumeTimeline from '../components/ResumeTimeline.astro'
+import ResumeDownload from '../components/ResumeDownload.astro'
 import { withBase } from '../utils/paths'
 
 const photoStories = [
@@ -71,9 +71,10 @@ const upcomingCtfs = ['SparkCTF', 'BlahajCTF']
         <p>I take ownership of my responsibilities, manage my time carefully and communicate clearly when working with others. I put those habits into practice in coursework, Capture-the-Flag competitions and personal cybersecurity projects. When I encounter an unfamiliar problem, I break it down, test my assumptions and document what I find.</p>
         <p>My interests also include programming, UX/UI design, data analytics and 3D modelling with Blender. I enjoy seeing how technical decisions affect the people who use what I build. Outside technology, basketball and kayak racing have taught me to stay disciplined, work with teammates and perform under pressure.</p>
         <p>I’m looking for opportunities to learn from experienced cybersecurity professionals and contribute to their work. If you share an interest in security or technology, I’d be happy to connect. <a href="https://www.linkedin.com/in/yaohan-wang-a22951363/" target="_blank" rel="noreferrer">Find me on LinkedIn <span aria-hidden="true">↗</span></a></p>
+        <div class="terminal-actions">
+          <ResumeDownload />
+        </div>
       </section>
-
-      <ResumeTimeline />
 
       <AcademicTranscript />
 

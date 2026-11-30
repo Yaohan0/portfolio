@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import Navbar from '../components/Navbar.astro'
+import ResumeDownload from '../components/ResumeDownload.astro'
 import TerminalPanel from '../components/TerminalPanel.astro'
 import TechnicalWorkCard from '../components/TechnicalWorkCard.astro'
 import { getCollection } from 'astro:content'
@@ -74,7 +75,7 @@ const caseStudies = (await getCollection('labs', ({ data }) =>
           <p>I’m pursuing a Diploma in Cybersecurity &amp; Digital Forensics at Temasek Polytechnic. I’m building a foundation in networking, digital forensics, ethical hacking and secure system administration, and applying what I learn through Capture-the-Flag competitions and personal projects. My long-term goal is to work as an ethical hacker and help organisations identify weaknesses and improve their defences.</p>
           <div class="terminal-actions">
             <a class="terminal-text-link" href={withBase('about/')}>Read more about me <span aria-hidden="true">↗</span></a>
-            <a class="terminal-text-link" href={withBase('about/#timeline')}>Résumé timeline <span aria-hidden="true">↗</span></a>
+            <ResumeDownload />
             <a class="terminal-text-link" href={withBase('skills/')}>Explore my skills <span aria-hidden="true">↗</span></a>
           </div>
         </TerminalPanel>
