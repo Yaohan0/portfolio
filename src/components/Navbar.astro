@@ -5,21 +5,21 @@ interface Props { current?: string; theme?: 'dark' | 'light' | 'terminal' }
 const { current = 'Home', theme } = Astro.props
 const links = [
   { label: 'Home', href: base, activeFor: 'Home' },
-  { label: 'Technical Skills', href: withBase('skills'), activeFor: 'Skills' },
-  { label: 'Technical Work', href: withBase('labs'), activeFor: 'Labs' },
-  { label: 'More about me', href: withBase('about/'), activeFor: 'About' },
+  { label: 'Technical Skills', shortLabel: 'Skills', href: withBase('skills/'), activeFor: 'Skills' },
+  { label: 'Technical Work', shortLabel: 'Work', href: withBase('labs/'), activeFor: 'Labs' },
+  { label: 'More about me', shortLabel: 'About', href: withBase('about/'), activeFor: 'About' },
   { label: 'Credentials', href: withBase('achievements'), activeFor: 'Achievements' },
 ]
 ---
 {theme === 'terminal' ? (
   <header class="terminal-site-nav">
     <nav class="terminal-shell" aria-label="Main navigation">
-      <a href={base} class="terminal-brand" aria-label="Yaohan home"><SignatureMark /></a>
+      <a href={base} class="terminal-brand" aria-label="Yaohan home" aria-current={current === 'Home' ? 'page' : undefined}><SignatureMark /></a>
       <div class="terminal-nav-links">
-        {links.map((link) => (
-          <a href={link.href} aria-current={link.activeFor === current ? 'page' : undefined}><span aria-hidden="true">/</span>{link.label}</a>
+        {links.filter((link) => link.activeFor !== 'Home').map((link) => (
+          <a href={link.href} aria-current={link.activeFor === current ? 'page' : undefined}>{link.shortLabel ?? link.label}</a>
         ))}
-        <a href={`${base.replace(/\/$/, '')}/#contact`}><span aria-hidden="true">/</span>Contact</a>
+        <a href={`${base.replace(/\/$/, '')}/#contact`}>Contact</a>
       </div>
     </nav>
   </header>

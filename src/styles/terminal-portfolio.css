@@ -27,15 +27,15 @@
   border-bottom: 1px solid var(--term-border);
 }
 .terminal-site-nav nav {
-  min-height: 64px;
+  min-height: 58px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  font-family: var(--term-mono);
+  font-family: var(--term-sans);
 }
 .terminal-brand { display: inline-flex; flex: 0 0 auto; align-items: center; align-self: center; min-height: 44px; color: var(--term-green); }
-.terminal-brand svg { display: block; width: clamp(80px, 12vw, 112px); height: auto; }
+.terminal-brand svg { display: block; width: clamp(75px, 10vw, 98px); height: auto; }
 .terminal-brand:hover { color: var(--term-text); }
 .terminal-nav-links {
   display: flex;
@@ -47,11 +47,10 @@
   white-space: nowrap;
   color: var(--term-muted);
   padding-block: 7px;
-  font-size: .78rem;
-  text-transform: lowercase;
+  font-size: .88rem;
 }
-.terminal-nav-links a span { color: var(--term-blue); margin-right: 2px; }
 .terminal-nav-links a:hover, .terminal-nav-links [aria-current] { color: var(--term-green); }
+.terminal-nav-links [aria-current] { text-decoration: underline; text-underline-offset: .3em; }
 
 .terminal-hero-home {
   overflow: clip;
@@ -231,15 +230,15 @@ a.terminal-work-card--gold:hover { border-color: var(--term-gold); box-shadow: 0
   box-shadow: none;
 }
 .terminal-subpage-heading {
-  padding-block: clamp(43px, 7vw, 91px) 36px;
+  padding-block: clamp(30px, 6vw, 65px) 24px;
   border-bottom: 1px solid var(--term-border);
 }
 .terminal-subpage-heading .terminal-prompt { margin-bottom: 10px; }
 .terminal-subpage-heading h1 {
   margin: 0;
   color: var(--term-text);
-  font: 700 clamp(2.3rem, 7.7vw, 5.5rem)/1.06 var(--term-sans);
-  letter-spacing: -.063em;
+  font: 700 clamp(2.2rem, 6vw, 3.6rem)/1.1 var(--term-sans);
+  letter-spacing: -.05em;
 }
 .terminal-subpage-heading h1 span { color: var(--term-green); }
 .terminal-subpage-heading > p:not(.terminal-prompt) { max-width: 65ch; margin-top: 16px; color: var(--term-muted); line-height: 1.7; }
@@ -249,8 +248,8 @@ a.terminal-work-card--gold:hover { border-color: var(--term-gold); box-shadow: 0
 }
 @media (max-width: 740px) {
   .terminal-shell { width: calc(100% - 36px); }
-  .terminal-site-nav nav { align-items: flex-start; min-height: 0; padding-block: 12px; }
-  .terminal-nav-links a { font-size: .69rem; padding-block: 3px; }
+  .terminal-site-nav nav { min-height: 0; padding-block: 6px; }
+  .terminal-nav-links a { font-size: .83rem; padding-block: 5px; }
   .terminal-hero-inner { align-items: flex-end; min-height: 520px; padding-bottom: 25px; }
   .ascii-art { inset: 0 -18px 125px; mask-image: linear-gradient(#000 48%, transparent); }
   .terminal-work-grid { grid-template-columns: 1fr; }
