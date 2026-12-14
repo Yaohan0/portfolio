@@ -23,7 +23,7 @@ const section = blogCategories[category]
 <Layout terminal title={`${title} — Yaohan’s Blog`} description={summary || section.description}>
   <Navbar current="Blog" theme="terminal" />
   <main class="terminal-shell blog-shell blog-read">
-    <a class="blog-back" href={withBase(`blog/#${category}`)}><span aria-hidden="true">←</span> {section.label}</a>
+    <a class="blog-back" href={withBase(`blog/${category}/`)}><span aria-hidden="true">←</span> {section.label}</a>
     <article class="blog-article">
       <header>
         <p class="blog-eyebrow"><RoomIcon name={section.icon} /> {section.label}</p>

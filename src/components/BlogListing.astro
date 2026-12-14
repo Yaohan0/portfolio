@@ -1,0 +1,133 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Navbar from './Navbar.astro'
+import RoomIcon from './RoomIcon.astro'
+import { blogCategories, formatBlogDate, getBlogPosts, isLocalDraft } from '../utils/blog'
+import { withBase } from '../utils/paths'
+import '../styles/blog.css'
+
+interface Props { category?: keyof typeof blogCategories }
+const { category } = Astro.props
+const allPosts = await getBlogPosts()
+const posts = category ? allPosts.filter((post) => post.data.category === category) : allPosts
+const selected = category ? blogCategories[category] : undefined
+const filters = [
+  { id: 'all', label: 'All posts', href: withBase('blog/'), count: allPosts.length },
+  ...(['revision', 'ctf'] as const).map((id) => ({
+    id,
+    label: blogCategories[id].label,
+    href: withBase(`blog/${id}/`),
+    count: allPosts.filter((post) => post.data.category === id).length,
+  })),
+]
+const countLabel = `${posts.length} ${posts.length === 1 ? 'post' : 'posts'}`
+---
+
+<Layout terminal title={selected ? `${selected.label} — Yaohan’s Blog` : 'Blog — Yaohan Wang'} description={selected?.description ?? 'Yaohan Wang’s revision notes and CTF writeups.'}>
+  <Navbar current="Blog" theme="terminal">
+    <a slot="tools" class="terminal-nav-search" href={posts.length ? '#blog-search' : '#blog-filters'} aria-label={posts.length ? 'Search blog posts' : 'Browse blog categories'}>
+      <RoomIcon name={posts.length ? 'search' : 'book'} />
+    </a>
+  </Navbar>
+  <main class="terminal-shell blog-shell blog-index">
+    <header class="blog-hero">
+      <p class="blog-eyebrow"><RoomIcon name="book" /> Yaohan’s notebook</p>
+      <h1>Blog</h1>
+      <p>Revision notes, coding practice, and CTF writeups.</p>
+    </header>
+
+    <blog-directory data-category={category ?? 'all'}>
+      <div class="blog-toolbar" id="blog-filters">
+        <nav aria-label="Blog categories">
+          {filters.map(({ id, label, href, count }) => (
+            <a id={id} href={href} aria-current={id === (category ?? 'all') ? 'page' : undefined}>
+              {label} <span aria-label={`${count} ${count === 1 ? 'post' : 'posts'}`}>{count}</span>
+            </a>
+          ))}
+        </nav>
+        {posts.length > 0 && (
+          <label class="blog-search" hidden>
+            <RoomIcon name="search" />
+            <span class="blog-visually-hidden">Find a post</span>
+            <input id="blog-search" type="search" class="blog-input" placeholder="Search posts…" />
+          </label>
+        )}
+      </div>
+
+      <section class="blog-feed" aria-labelledby="blog-feed-heading">
+        <header class="blog-feed-heading">
+          <h2 id="blog-feed-heading">{selected?.label ?? 'Latest posts'}</h2>
+          <p class="blog-feed-count" data-search-status role="status">{countLabel}</p>
+        </header>
+        {selected && <p class="blog-feed-description">{selected.description}</p>}
+
+        {posts.length > 0 ? (
+          <>
+            <ul class="blog-list" role="list">
+              {posts.map((post) => {
+                const topic = blogCategories[post.data.category]
+                return (
+                  <li class="blog-post-card" data-blog-post data-search={[post.data.title, post.data.summary, topic.label, ...post.data.tags].join(' ')}>
+                    <p class="blog-post-meta">
+                      <span class="blog-post-topic"><RoomIcon name={topic.icon} /> {topic.label}</span>
+                      {isLocalDraft(post) && <span class="blog-draft">Local draft</span>}
+                      <time datetime={post.data.date}>{formatBlogDate(post.data.date)}</time>
+                    </p>
+                    <h3><a href={withBase(`blog/${post.id}/`)}><span>{post.data.title}</span><span aria-hidden="true">↗</span></a></h3>
+                    {post.data.summary && <p>{post.data.summary}</p>}
+                    {post.data.tags.length > 0 && <ul class="blog-tags" aria-label="Tags" role="list">{post.data.tags.map((tag) => <li>{tag}</li>)}</ul>}
+                  </li>
+                )
+              })}
+            </ul>
+            <p class="blog-empty" data-no-results hidden>No posts match your search. Try another title or tag.</p>
+          </>
+        ) : (
+          <div class="blog-empty">
+            <p>{selected?.empty ?? 'No posts published yet.'}</p>
+            {category && allPosts.length > 0 && <a href={withBase('blog/')}>Browse all posts <span aria-hidden="true">↗</span></a>}
+          </div>
+        )}
+      </section>
+    </blog-directory>
+  </main>
+</Layout>
+
+<script>
+  class BlogDirectory extends HTMLElement {
+    connectedCallback() {
+      if (this.dataset.category === 'all' && ['#revision', '#ctf'].includes(location.hash)) {
+        const categoryLink = this.querySelector<HTMLAnchorElement>(location.hash)
+        if (categoryLink) {
+          location.replace(categoryLink.href)
+          return
+        }
+      }
+
+      const input = this.querySelector<HTMLInputElement>('.blog-input')
+      const status = this.querySelector('[data-search-status]')
+      const empty = this.querySelector<HTMLElement>('[data-no-results]')
+      if (!input || !status || !empty || !input.parentElement) return
+      input.parentElement.hidden = false
+
+      const cards = [...this.querySelectorAll<HTMLElement>('[data-blog-post]')].map((card) => ({
+        card,
+        text: card.dataset.search?.toLowerCase() ?? '',
+      }))
+      const filter = () => {
+        const terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean)
+        let visible = 0
+        for (const { card, text } of cards) {
+          card.hidden = !terms.every((term) => text.includes(term))
+          if (!card.hidden) visible++
+        }
+        empty.hidden = visible > 0
+        status.textContent = `${visible}${terms.length ? ' matching' : ''} ${visible === 1 ? 'post' : 'posts'}`
+      }
+      input.oninput = filter
+      filter()
+    }
+  }
+
+  if (!customElements.get('blog-directory')) customElements.define('blog-directory', BlogDirectory)
+</script>
