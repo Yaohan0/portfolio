@@ -7,11 +7,16 @@ import profilePortrait from '../assets/profile-portrait.txt?raw'
 import '../styles/portfolio-room.css'
 import { getCollection } from 'astro:content'
 import { withBase } from '../utils/paths'
+import { homepageProfileDefaults } from '../utils/homepage-profile.mjs'
 import { coursework, getWorkModules, hasHighlightedModule, isHighlightedGrade, summariseCaseStudy, type WorkSummary } from '../utils/technical-work'
 
 const profiles = (await getCollection('profile')).sort((a, b) => a.data.order - b.data.order)
 const profile = profiles[0]?.data
-const name = !profile?.name || profile.name === 'Yaohan' ? 'Yaohan Wang' : profile.name
+const profileName = profile?.name.trim()
+const name = !profileName || profileName === 'Yaohan' ? homepageProfileDefaults.name : profileName
+const role = profile?.role.trim() || homepageProfileDefaults.role
+const location = profile?.location.trim() || homepageProfileDefaults.location
+const cardRole = profile?.cardRole.trim() || homepageProfileDefaults.cardRole
 const groups = ['Security', 'Networking', 'Data analytics', 'Development', 'Other'] as const
 const groupByModule: Record<string, typeof groups[number]> = {
   CCF1C03: 'Security', CCD2C03: 'Security', CCD2C06: 'Security',
@@ -85,9 +90,9 @@ const shortcuts = [
       <section class="room-hero" id="about" aria-labelledby="intro-title">
         <video class="room-hero-video" data-hero-video data-src={withBase('media/portfolio-kayak-loop.mp4')} muted loop playsinline preload="none" aria-hidden="true"></video>
         <div class="room-hero-copy">
-          <p class="room-kicker"><span></span>{profile?.location || 'Singapore'} <span class="room-kicker-separator">/</span> Personal portfolio</p>
-          <h1 id="intro-title">{name}</h1>
-          <p class="room-subtitle">Cybersecurity &amp; Digital Forensics student at Temasek Polytechnic</p>
+          <p class="room-kicker"><span></span><span data-home-profile="location">{location}</span> <span class="room-kicker-separator">/</span> Personal portfolio</p>
+          <h1 id="intro-title" data-home-profile="name">{name}</h1>
+          <p class="room-subtitle" data-home-profile="role">{role}</p>
           <a class="room-hero-link" href="#records">Explore my work <RoomIcon name="down" /></a>
         </div>
         <svg class="room-waves" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
@@ -101,13 +106,13 @@ const shortcuts = [
       <div class="room-layout">
         <aside class="room-left" aria-label="Profile and categories">
           <section class="room-panel room-profile">
-            <a class="room-photo room-avatar" href={withBase('about/#user-info')} aria-label={`Open user info for ${name}`}>
+            <a class="room-photo room-avatar" data-home-profile-link href={withBase('about/#user-info')} aria-label={`Open user info for ${name}`}>
               <pre class="room-avatar-art" aria-hidden="true">{profilePortrait.trimEnd()}</pre>
               <RoomIcon name="external" />
             </a>
             <div class="room-profile-copy">
-              <h2>{name}</h2>
-              <p>Year 2 Cybersecurity Student</p>
+              <h2 data-home-profile="name">{name}</h2>
+              <p data-home-profile="cardRole">{cardRole}</p>
               <div class="room-profile-actions">
                 <ResumeDownload />
                 <a id="experience" href={withBase('about/')}>More about me <RoomIcon name="external" /></a>

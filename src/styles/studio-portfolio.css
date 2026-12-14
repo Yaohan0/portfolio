@@ -1,0 +1,56 @@
+.studio-workspace.mode-portfolio {
+  grid-template-columns: minmax(0, 1fr) minmax(290px, 340px);
+  grid-template-areas: "topbar topbar" "preview editor";
+}
+
+.studio-workspace.mode-portfolio :is(.studio-preview, .studio-surface-tools, .studio-selection, .block-toolbar, #blocks, #duplicate-doc, #delete-doc, [data-document-field]) {
+  display: none !important;
+}
+.studio-shell:has(.mode-portfolio) #new-doc { display: none; }
+
+.studio-workspace.mode-portfolio .studio-editor {
+  padding: 20px;
+  border-left: 1px solid var(--studio-line);
+}
+
+.studio-workspace.mode-portfolio .studio-editor-header {
+  position: static;
+  margin: -20px -20px 20px;
+  padding: 18px 20px;
+}
+
+.studio-workspace.mode-portfolio .studio-actions { flex-wrap: wrap; }
+.studio-workspace.mode-portfolio .studio-portfolio-hint + .grid,
+.studio-workspace.mode-portfolio #metadata-fields { grid-template-columns: 1fr; }
+.studio-workspace.mode-portfolio #metadata-fields > label:not(:has([data-meta="role"], [data-meta="location"], [data-meta="cardRole"])) {
+  display: none;
+}
+
+.studio-portfolio-hint { margin-bottom: 16px; color: #c3b9d2; font-size: .87rem; line-height: 1.5; }
+.studio-portfolio-preview { grid-area: preview; min-width: 0; padding: 14px; background: #16141c; color: #f1edf7; }
+.studio-portfolio-preview[hidden], .studio-hosted .studio-portfolio-preview { display: none; }
+.studio-portfolio-preview > header { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
+.studio-portfolio-preview h2 { font-size: 1rem; font-weight: 650; }
+.studio-portfolio-preview header p { margin-top: 3px; color: #c2b9cf; font-size: .78rem; }
+.studio-portfolio-preview button { border-color: #524766; color: #d6c9fa; }
+.studio-portfolio-viewport {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: max(540px, calc(100dvh - 136px));
+  border: 1px solid #383344;
+  border-radius: 12px;
+  background: #100f14;
+}
+.studio-portfolio-viewport iframe { position: absolute; top: 0; border: 0; max-width: none; transform-origin: top left; }
+
+@media (max-width: 1080px) {
+  .studio-workspace.mode-portfolio { display: flex; flex-direction: column; }
+  .studio-workspace.mode-portfolio .studio-editor { border-left: 0; border-top: 1px solid var(--studio-line); }
+  .studio-workspace.mode-portfolio .studio-topbar { order: -2; }
+  .studio-portfolio-preview { order: -1; }
+}
+
+@media (max-width: 900px) {
+  .studio-workspace.mode-portfolio .studio-device-tools { display: flex; flex-wrap: wrap; }
+}

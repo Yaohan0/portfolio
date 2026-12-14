@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content'
 import { glob } from 'astro/loaders'
+import { homepageProfileDefaults } from './utils/homepage-profile.mjs'
 
 const fileSchema = z.object({
   name: z.string(),
@@ -235,6 +236,7 @@ const profile = defineCollection({
     slug: z.string(),
     order: z.number(),
     role: z.string(),
+    cardRole: z.string().default(homepageProfileDefaults.cardRole),
     location: z.string(),
     timezone: z.string(),
     latitude: z.number(),

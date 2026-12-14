@@ -1,5 +1,9 @@
 ---
 import '../styles/global.css'
+import '../styles/studio-portfolio.css'
+import { withBase } from '../utils/paths'
+import { homepageProfileDefaults } from '../utils/homepage-profile.mjs'
+const studioHome = withBase('/')
 ---
 
 <!doctype html>
@@ -65,7 +69,7 @@ import '../styles/global.css'
           <p class="font-mono text-xs uppercase tracking-[0.35em] text-[#c9ff5f]">Local Editor</p>
 
           <p class="mt-3 text-sm leading-6 text-[#a9a196]">
-            Edit your profile, class notes, journal, projects and every portfolio collection.
+            Preview the current portfolio, edit your homepage profile, or work on individual documents.
           </p>
         </div>
 
@@ -86,6 +90,7 @@ import '../styles/global.css'
       <section id="studio-workspace" class="studio-workspace mode-surface">
         <div class="studio-topbar">
           <div class="studio-mode-switch" aria-label="Studio view">
+            <button class="studio-mode" data-mode="portfolio" type="button">Portfolio</button>
             <button class="studio-mode active" data-mode="surface" type="button">Surface</button>
             <button class="studio-mode" data-mode="form" type="button">Details</button>
             <button class="studio-mode" data-mode="files" type="button">Notes Library</button>
@@ -151,6 +156,7 @@ import '../styles/global.css'
             </div>
           </div>
 
+          <p id="portfolio-edit-hint" class="studio-portfolio-hint" hidden>Changes to the four profile fields appear in the preview before you save. The ASCII cat, kayaking video, waves, and navigation are shared with the site, not copied into this editor.</p>
           <div class="mb-8 grid gap-4 md:grid-cols-2">
             <label class="block">
               <span id="title-label" class="font-mono text-xs uppercase tracking-widest text-[#a9a196]">
@@ -162,7 +168,7 @@ import '../styles/global.css'
               />
             </label>
 
-            <label class="block">
+            <label class="block" data-document-field>
               <span class="font-mono text-xs uppercase tracking-widest text-[#a9a196]">
                 Slug
               </span>
@@ -172,7 +178,7 @@ import '../styles/global.css'
               />
             </label>
 
-            <label id="summary-wrapper" class="block md:col-span-2">
+            <label id="summary-wrapper" class="block md:col-span-2" data-document-field>
               <span id="summary-label" class="font-mono text-xs uppercase tracking-widest text-[#a9a196]">
                 Summary
               </span>
@@ -183,7 +189,7 @@ import '../styles/global.css'
               ></textarea>
             </label>
 
-            <label class="block">
+            <label class="block" data-document-field>
               <span class="font-mono text-xs uppercase tracking-widest text-[#a9a196]">
                 Cover
               </span>
@@ -193,7 +199,7 @@ import '../styles/global.css'
               />
             </label>
 
-            <label class="block">
+            <label class="block" data-document-field>
               <span class="font-mono text-xs uppercase tracking-widest text-[#a9a196]">
                 Upload cover
               </span>
@@ -206,7 +212,7 @@ import '../styles/global.css'
           </div>
 
           <details open class="mb-8 rounded-2xl border border-white/10 bg-[#111111]/70">
-            <summary class="cursor-pointer px-5 py-4 font-mono text-xs uppercase tracking-[0.25em] text-[#c9ff5f]">
+            <summary id="metadata-label" class="cursor-pointer px-5 py-4 font-mono text-xs uppercase tracking-[0.25em] text-[#c9ff5f]">
               Metadata
             </summary>
 
@@ -258,6 +264,18 @@ import '../styles/global.css'
           <article id="preview" class="mt-6 space-y-6"></article>
           <p class="mt-10 font-mono text-[0.6rem] uppercase tracking-widest text-[#555561]">Save <span class="studio-kbd">Ctrl</span> + <span class="studio-kbd">S</span></p>
         </aside>
+        <section id="studio-portfolio-preview" class="studio-portfolio-preview" aria-labelledby="portfolio-preview-title" hidden>
+          <header>
+            <div>
+              <h2 id="portfolio-preview-title">Portfolio preview</h2>
+              <p>Local site · profile edits are previewed before publishing</p>
+            </div>
+            <button id="portfolio-preview-home" class="studio-tool" type="button">Back to homepage</button>
+          </header>
+          <div id="portfolio-preview-viewport" class="studio-portfolio-viewport">
+            <iframe id="portfolio-preview-frame" title="Current portfolio preview"></iframe>
+          </div>
+        </section>
         <section id="file-browser" class="studio-file-browser" aria-labelledby="drive-title">
           <div class="drive-head">
             <div><small>NOTES / FILE WORKSPACE</small><h2 id="drive-title">Subject library</h2></div>
@@ -283,7 +301,7 @@ import '../styles/global.css'
       </section>
     </main>
 
-    <script is:inline>
+    <script is:inline define:vars={{ studioHome, homepageProfileDefaults }}>
       const API = "http://localhost:8787/api";
 
       const collectionConfigs = {
@@ -433,23 +451,22 @@ import '../styles/global.css'
           pageBase: "/",
           singlePage: true,
           defaults: {
-            name: "Yaohan",
+            ...homepageProfileDefaults,
             slug: "yaohan",
             order: 1,
-            role: "Cybersecurity & Digital Forensics student",
-            location: "Singapore",
             timezone: "Asia/Singapore",
             latitude: 1.3521,
             longitude: 103.8198,
             temperatureUnit: "celsius",
             status: "Online",
             statusMessage: "Learning, training and building.",
-            cover: "/profile/yaohan-kayak-hero.png",
+            cover: "",
           },
           fields: [
             { name: "order", label: "Order", type: "number" },
-            { name: "role", label: "Role / intro line", type: "text" },
+            { name: "role", label: "Banner subtitle", type: "text" },
             { name: "location", label: "Location", type: "text" },
+            { name: "cardRole", label: "Profile card description", type: "text" },
             { name: "timezone", label: "Timezone", type: "text" },
             { name: "latitude", label: "Weather latitude", type: "number" },
             { name: "longitude", label: "Weather longitude", type: "number" },
@@ -578,6 +595,7 @@ import '../styles/global.css'
       let blocks = [];
       let isDirty = false;
       let studioMode = "surface";
+      let surfaceWidth = "desktop";
       let driveSubject = "ALL";
       let driveFolderOpen = false;
       let driveSubfolder = "";
@@ -587,7 +605,7 @@ import '../styles/global.css'
 
       const saveStudioView = () => {
         try {
-          localStorage.setItem(STUDIO_VIEW_KEY, JSON.stringify({ collection, currentSlug, studioMode, driveSubject, driveFolderOpen, driveSubfolder }));
+          localStorage.setItem(STUDIO_VIEW_KEY, JSON.stringify({ collection, currentSlug, studioMode, surfaceWidth, driveSubject, driveFolderOpen, driveSubfolder }));
         } catch {}
       };
 
@@ -605,6 +623,29 @@ import '../styles/global.css'
       };
 
       const $ = (id) => document.getElementById(id);
+      const previewWidths = { desktop: 1280, tablet: 768, mobile: 390 };
+      const updatePortfolioPreview = () => {
+        if (studioMode !== "portfolio" || collection !== "profile") return;
+        const page = $("portfolio-preview-frame").contentDocument;
+        if (!page) return;
+        for (const [key, fallback] of Object.entries(homepageProfileDefaults)) {
+          const text = String(currentData[key] ?? "").trim();
+          const value = !text || (key === "name" && text === "Yaohan") ? fallback : text;
+          page.querySelectorAll(`[data-home-profile="${key}"]`).forEach((node) => { node.textContent = value; });
+          if (key === "name") page.querySelector("[data-home-profile-link]")?.setAttribute("aria-label", `Open user info for ${value}`);
+        }
+      };
+      const sizePortfolioPreview = () => {
+        const viewport = $("portfolio-preview-viewport");
+        if (!viewport.clientWidth || !viewport.clientHeight) return;
+        const frame = $("portfolio-preview-frame");
+        const width = previewWidths[surfaceWidth];
+        const scale = Math.min(1, viewport.clientWidth / width);
+        frame.style.width = `${width}px`;
+        frame.style.height = `${Math.ceil(viewport.clientHeight / scale)}px`;
+        frame.style.left = `${Math.max(0, (viewport.clientWidth - width * scale) / 2)}px`;
+        frame.style.transform = `scale(${scale})`;
+      };
       const setSaveState = (state, label) => {
         isDirty = state === "dirty";
         const node = $("save-status");
@@ -752,7 +793,7 @@ import '../styles/global.css'
       const renderMetadataFields = () => {
         $("metadata-fields").innerHTML = config().fields
           .map((field) => {
-            const value = currentData[field.name];
+            const value = currentData[field.name] ?? config().defaults[field.name];
 
             if (field.type === "checkbox") {
               return `
@@ -835,7 +876,7 @@ import '../styles/global.css'
         $("field-summary").value = currentData[summaryField] || "";
         $("field-cover").value = currentData.cover || "";
 
-        $("open-page").href = config().singlePage ? "/" : `${config().pageBase}${currentData.slug || ""}`;
+        $("open-page").href = config().singlePage ? studioHome : `${studioHome}${config().pageBase.slice(1)}${currentData.slug || ""}`;
 
         renderMetadataFields();
       };
@@ -1172,6 +1213,10 @@ import '../styles/global.css'
 
       const renderPreview = () => {
         collectFields();
+        if (studioMode === "portfolio") {
+          updatePortfolioPreview();
+          return;
+        }
         const title = displayTitle(currentData);
         const summary = displaySummary(currentData);
         const cover = currentData.cover ? `<img src="${escapeHtml(currentData.cover)}" alt="" class="surface-cover" />` : "";
@@ -1359,11 +1404,28 @@ import '../styles/global.css'
       };
 
       const setStudioMode = async (mode) => {
+        if (mode === "portfolio" && collection !== "profile") {
+          if (isDirty && !confirm("Open the portfolio preview and discard the current unsaved document changes?")) return;
+          await setCollection("profile");
+        }
         studioMode = mode;
         const workspace = $("studio-workspace");
-        workspace.classList.remove("mode-surface", "mode-form", "mode-files", "preview-hidden");
+        workspace.classList.remove("mode-portfolio", "mode-surface", "mode-form", "mode-files", "preview-hidden");
         workspace.classList.add(`mode-${mode}`);
         document.querySelectorAll(".studio-mode").forEach((button) => button.classList.toggle("active", button.dataset.mode === mode));
+        const showPortfolio = mode === "portfolio";
+        $("studio-portfolio-preview").hidden = !showPortfolio;
+        $("portfolio-edit-hint").hidden = !showPortfolio;
+        $("metadata-label").textContent = showPortfolio ? "Homepage profile" : "Metadata";
+        const frame = $("portfolio-preview-frame");
+        if (showPortfolio) {
+          if (!frame.hasAttribute("src")) frame.src = studioHome;
+          sizePortfolioPreview();
+          updatePortfolioPreview();
+        } else {
+          if (frame.hasAttribute("src")) frame.removeAttribute("src");
+          if (mode !== "files") renderPreview();
+        }
         if (mode === "files") {
           if (collection !== "notes") await setCollection("notes");
           renderFileBrowser();
@@ -1372,9 +1434,16 @@ import '../styles/global.css'
       };
 
       const setSurfaceWidth = (width) => {
+        surfaceWidth = Object.hasOwn(previewWidths, width) ? width : "desktop";
         $("preview").classList.remove("surface-tablet", "surface-mobile");
-        if (width !== "desktop") $("preview").classList.add(`surface-${width}`);
-        document.querySelectorAll("[data-width]").forEach((button) => button.classList.toggle("is-active", button.dataset.width === width));
+        if (surfaceWidth !== "desktop") $("preview").classList.add(`surface-${surfaceWidth}`);
+        document.querySelectorAll("[data-width]").forEach((button) => {
+          const active = button.dataset.width === surfaceWidth;
+          button.classList.toggle("is-active", active);
+          button.setAttribute("aria-pressed", String(active));
+        });
+        sizePortfolioPreview();
+        saveStudioView();
       };
 
       const formatSelectedSurfaceBlock = (type) => {
@@ -1519,6 +1588,7 @@ import '../styles/global.css'
       };
 
       const setCollection = async (nextCollection, preferredSlug = "") => {
+        if (studioMode === "portfolio" && nextCollection !== "profile") await setStudioMode("surface");
         collection = nextCollection;
 
         renderCollectionButtons();
@@ -1542,7 +1612,14 @@ import '../styles/global.css'
       $("duplicate-doc").addEventListener("click", duplicateDoc);
       $("delete-doc").addEventListener("click", deleteDoc);
       $("doc-search").addEventListener("input", renderDocList);
-      $("toggle-preview").addEventListener("click", () => setStudioMode(studioMode === "form" ? "surface" : "form"));
+      $("toggle-preview").addEventListener("click", () => setStudioMode(studioMode === "form" ? (collection === "profile" ? "portfolio" : "surface") : "form"));
+      $("portfolio-preview-home").addEventListener("click", () => { $("portfolio-preview-frame").src = studioHome; });
+      $("portfolio-preview-frame").addEventListener("load", () => {
+        const page = $("portfolio-preview-frame").contentDocument;
+        page?.addEventListener("astro:page-load", updatePortfolioPreview);
+        updatePortfolioPreview();
+      });
+      new ResizeObserver(sizePortfolioPreview).observe($("portfolio-preview-viewport"));
       document.addEventListener("keydown", (event) => {
         if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") { event.preventDefault(); saveDoc(); }
       });
@@ -1637,14 +1714,15 @@ import '../styles/global.css'
         renderCollectionButtons();
         (async () => {
           const restoredView = readStudioView();
-          const startCollection = collectionConfigs[restoredView.collection] ? restoredView.collection : "writeups";
+          const startCollection = collectionConfigs[restoredView.collection] ? restoredView.collection : "profile";
           await setCollection(startCollection, restoredView.currentSlug || "");
           if (startCollection === "notes" && noteSubjects[restoredView.driveSubject]) {
             driveSubject = restoredView.driveSubject;
             driveFolderOpen = Boolean(restoredView.driveFolderOpen);
             driveSubfolder = restoredView.driveSubfolder || "";
           }
-          await setStudioMode(["surface", "form", "files"].includes(restoredView.studioMode) ? restoredView.studioMode : "surface");
+          setSurfaceWidth(restoredView.surfaceWidth);
+          await setStudioMode(["portfolio", "surface", "form", "files"].includes(restoredView.studioMode) ? restoredView.studioMode : "portfolio");
           renderFileBrowser();
         })().catch((error) => { setSaveState("dirty", "LOAD FAILED"); alert(error.message); });
       } else {

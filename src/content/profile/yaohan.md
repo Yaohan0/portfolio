@@ -1,8 +1,9 @@
 ---
-name: Yaohan
+name: Yaohan Wang
 slug: yaohan
 order: 1
-role: Cybersecurity & Digital Forensics student
+role: Cybersecurity & Digital Forensics student at Temasek Polytechnic
+cardRole: Year 2 Cybersecurity Student
 location: Singapore
 timezone: Asia/Singapore
 latitude: 1.3521

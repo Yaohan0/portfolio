@@ -41,6 +41,19 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
+## Studio portfolio preview
+
+Start the local site with `npm run astro -- dev --background` and run
+`npm run studio` in a separate terminal. Open `http://localhost:4321/studio/`
+and choose **Portfolio**. This shows the actual site at desktop, tablet, or
+phone widths. Changes to the profile name, location, banner subtitle, and
+profile card description appear in the preview before you save. Studio's
+**Surface**, **Details**, and **Notes Library** still edit individual documents.
+
+The ASCII portrait and background video are shared with the homepage; they are
+not editable as document covers. Blog drafts stay in the separate local draft
+workflow below.
+
 ## Homepage background video
 
 The homepage uses the silent, looping kayaking footage at

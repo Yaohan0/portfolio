@@ -6,6 +6,7 @@ import path from 'node:path'
 import { execFile } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
+import { homepageProfileDefaults } from '../src/utils/homepage-profile.mjs'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -109,18 +110,16 @@ const collections = {
     label: 'Profile',
     folder: path.join(rootDir, 'src/content/profile'),
     defaults: {
-      name: 'Yaohan',
+      ...homepageProfileDefaults,
       slug: 'yaohan',
       order: 1,
-      role: 'Cybersecurity & Digital Forensics student',
-      location: 'Singapore',
       timezone: 'Asia/Singapore',
       latitude: 1.3521,
       longitude: 103.8198,
       temperatureUnit: 'celsius',
       status: 'Online',
       statusMessage: 'Learning, training and building.',
-      cover: '/profile/yaohan-portrait-dark.png',
+      cover: '',
     },
   },
 
