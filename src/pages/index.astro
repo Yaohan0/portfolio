@@ -98,7 +98,7 @@ const shortcuts = [
       <div class="room-layout">
         <aside class="room-left" aria-label="Profile and categories">
           <section class="room-panel room-profile">
-            <div class="room-photo room-avatar" aria-hidden="true"></div>
+            <a class="room-photo room-avatar" href={withBase('about/#user-info')} aria-label="Open user info"><RoomIcon name="external" /></a>
             <div class="room-profile-copy">
               <h2>{name}</h2>
               <p>I’m interested in how systems are secured and what digital evidence can tell us when something goes wrong.</p>
@@ -128,7 +128,7 @@ const shortcuts = [
               <button type="button" data-category="all" aria-pressed="true">All work <span>{feed.length}</span></button>
               {categories.map(({ name, count }) => <button type="button" data-category={name} aria-pressed="false">{name} <span>{count}</span></button>)}
             </div>
-            <label class="room-search">
+            <label class="room-search" id="project-search">
               <RoomIcon name="search" />
               <span class="room-sr-only">Search technical work</span>
               <input type="search" placeholder="Search technical work…" data-search />

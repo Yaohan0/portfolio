@@ -1,6 +1,7 @@
 ---
 import { base, withBase } from '../utils/paths'
 import SignatureMark from './SignatureMark.astro'
+import RoomIcon from './RoomIcon.astro'
 interface Props { current?: string; theme?: 'dark' | 'light' | 'terminal' }
 const { current = 'Home', theme } = Astro.props
 const links = [
@@ -10,18 +11,49 @@ const links = [
   { label: 'More about me', shortLabel: 'About', href: withBase('about/'), activeFor: 'About' },
   { label: 'Credentials', href: withBase('achievements'), activeFor: 'Achievements' },
 ]
+const home = `${base.replace(/\/$/, '')}/`
+const groups: { label: string; icon: 'link' | 'person' | 'info' | 'more'; pages: string[]; items: { label: string; href: string; page?: string; download?: string }[] }[] = [
+  { label: 'Links', icon: 'link', pages: [], items: [
+    { label: 'GitHub', href: 'https://github.com/Yaohan0' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/yaohan-wang-a22951363/' },
+    { label: 'Contact', href: `${home}#contact` },
+  ] },
+  { label: 'My work', icon: 'person', pages: ['Skills', 'Achievements'], items: [
+    { label: 'Technical skills', href: withBase('skills/'), page: 'Skills' },
+    { label: 'Credentials', href: withBase('achievements/'), page: 'Achievements' },
+    { label: 'Download résumé (Word)', href: withBase('yaohan-wang-resume.docx'), download: 'Yaohan Wang - Resume.docx' },
+  ] },
+  { label: 'About', icon: 'info', pages: ['About'], items: [
+    { label: 'User info', href: withBase('about/#user-info'), page: 'About' },
+    { label: 'Academic transcript', href: withBase('about/#academic-transcript') },
+  ] },
+  { label: 'More', icon: 'more', pages: [], items: [
+    { label: 'CTF competitions', href: withBase('about/#ctf-competition') },
+    { label: 'Kayak racing', href: withBase('about/#kayak-racing') },
+  ] },
+]
 ---
 {theme === 'terminal' ? (
   <header class="terminal-site-nav">
     <nav class="terminal-shell" aria-label="Main navigation">
-      <a href={base} class="terminal-brand" aria-label="Yaohan home" aria-current={current === 'Home' ? 'page' : undefined}><SignatureMark /></a>
+      <a href={base} class="terminal-brand" aria-label="Yaohan home"><SignatureMark /></a>
       <div class="terminal-nav-links">
-        {links.filter((link) => link.activeFor !== 'Home').map((link) => (
-          <a href={link.href} aria-current={link.activeFor === current ? 'page' : undefined}>{link.shortLabel ?? link.label}</a>
+        <a class="terminal-nav-item" href={base} aria-current={current === 'Home' ? 'page' : undefined}><RoomIcon name="home" /> Home</a>
+        <a class="terminal-nav-item" href={withBase('labs/')} aria-current={current === 'Labs' ? 'page' : undefined}><RoomIcon name="archive" /> Archive</a>
+        {groups.map(({ label, icon, pages, items }) => (
+          <details class:list={['terminal-nav-group', { 'terminal-nav-active': pages.includes(current) }]} name="portfolio-nav">
+            <summary class="terminal-nav-item"><RoomIcon name={icon} /> {label} <RoomIcon name="down" /></summary>
+            <ul class="terminal-nav-menu" role="list">
+              {items.map(({ label, href, page, download }) => (
+                <li><a href={href} aria-current={page === current ? 'page' : undefined} download={download}>{label}</a></li>
+              ))}
+            </ul>
+          </details>
         ))}
-        <a href={`${base.replace(/\/$/, '')}/#contact`}>Contact</a>
       </div>
-      <slot name="tools" />
+      <slot name="tools">
+        <a class="terminal-nav-search" href={`${home}#project-search`} aria-label="Search projects"><RoomIcon name="search" /></a>
+      </slot>
     </nav>
   </header>
 ) : (
@@ -35,6 +67,22 @@ const links = [
 <div class="page-progress" aria-hidden="true"><span></span></div>
 </Fragment>
 )}
+<script>
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return
+    const target = event.target
+    for (const group of document.querySelectorAll<HTMLDetailsElement>('.terminal-nav-group[open]')) {
+      if (!group.contains(target) || target.closest('a')) group.open = false
+    }
+  })
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !(event.target instanceof Element)) return
+    const group = event.target.closest<HTMLDetailsElement>('.terminal-nav-group[open]')
+    if (!group) return
+    group.open = false
+    group.querySelector('summary')?.focus()
+  })
+</script>
 <style is:inline>
   .site-nav nav { gap: 12px; }
   .site-nav .site-brand { display: inline-flex; flex: 0 0 auto; align-items: center; }
