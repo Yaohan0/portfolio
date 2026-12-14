@@ -83,6 +83,7 @@ const shortcuts = [
 
     <main id="main-content">
       <section class="room-hero" id="about" aria-labelledby="intro-title">
+        <video class="room-hero-video" data-hero-video data-src={withBase('media/portfolio-hero-loop.mp4')} muted loop playsinline preload="none" aria-hidden="true"></video>
         <div class="room-hero-copy">
           <p class="room-kicker"><span></span>{profile?.location || 'Singapore'} <span class="room-kicker-separator">/</span> Personal portfolio</p>
           <h1 id="intro-title">{name}</h1>
@@ -90,10 +91,11 @@ const shortcuts = [
           <a class="room-hero-link" href="#records">Explore my work <RoomIcon name="down" /></a>
         </div>
         <svg class="room-waves" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
-          <path class="room-wave-back" d="M0 38C204-6 327 16 481 59S763 93 929 45 1269 3 1440 53V110H0Z"/>
-          <path class="room-wave-middle" d="M0 61C176 27 290 34 450 76S722 96 901 62 1218 18 1440 68V110H0Z"/>
-          <path class="room-wave-front" d="M0 79C194 42 319 83 463 98S720 103 891 78 1244 48 1440 82V110H0Z"/>
+          <path class="room-wave-back" d="M-160 64Q-87 56 0 38C204-6 327 16 481 59S763 93 929 45 1269 3 1440 53Q1518 76 1600 82V150H-160Z"/>
+          <path class="room-wave-middle" d="M-160 81Q-84 77 0 61C176 27 290 34 450 76S722 96 901 62 1218 18 1440 68Q1518 87 1600 92V150H-160Z"/>
+          <path class="room-wave-front" d="M-160 99Q-85 95 0 79C194 42 319 83 463 98S720 103 891 78 1244 48 1440 82Q1522 96 1600 101V150H-160Z"/>
         </svg>
+        <button type="button" class="room-motion-toggle" data-hero-motion-toggle hidden>Pause motion</button>
       </section>
 
       <div class="room-layout">

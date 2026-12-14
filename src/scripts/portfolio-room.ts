@@ -1,3 +1,5 @@
+import { setupHeroMotion } from './hero-motion'
+
 type Appearance = {
   accent: 'lavender' | 'mint' | 'blue'
   tone: 'dark' | 'light'
@@ -31,6 +33,8 @@ export function setupPortfolioRoom() {
   if (!search || !results || !empty || !toggle || !preferences) return
 
   room.dataset.roomReady = 'true'
+  const hero = room.querySelector<HTMLElement>('.room-hero')
+  if (hero) setupHeroMotion(hero)
   room.querySelectorAll<HTMLElement>('[data-enhance]').forEach((control) => { control.hidden = false })
   const entries = [...room.querySelectorAll<HTMLElement>('[data-entry]')].map((element) => ({
     element,
