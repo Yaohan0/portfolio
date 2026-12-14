@@ -4,6 +4,7 @@ export interface WorkSummary {
   title: string
   description: string
   moduleCodes?: readonly string[]
+  cover?: string
 }
 
 export const coursework: readonly WorkSummary[] = [

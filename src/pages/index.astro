@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import Navbar from '../components/Navbar.astro'
+import ProjectCover from '../components/ProjectCover.astro'
 import ResumeDownload from '../components/ResumeDownload.astro'
 import RoomIcon from '../components/RoomIcon.astro'
 import profilePortrait from '../assets/profile-portrait.txt?raw'
@@ -149,7 +150,7 @@ const shortcuts = [
           <div class="room-grid">
             {feed.map((entry) => (
               <article class:list={['room-panel', 'room-entry', { 'room-entry-featured': entry.highlight }]} data-entry data-entry-category={entry.group}>
-                <div class="room-photo room-cover" aria-hidden="true"></div>
+                <div class="room-photo room-cover" aria-hidden="true"><ProjectCover cover={entry.cover} /></div>
                 <div class="room-entry-copy">
                   <p class="room-entry-meta"><RoomIcon name="folder" /> {entry.group}{entry.highlight && <span class="room-grade">{entry.highlight.grade}</span>}</p>
                   <h3>{entry.href ? <a href={entry.href}>{entry.title}</a> : entry.title}</h3>

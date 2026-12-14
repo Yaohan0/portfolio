@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import Navbar from '../components/Navbar.astro'
+import ProjectCover from '../components/ProjectCover.astro'
 import { getCollection } from 'astro:content'
 import { withBase } from '../utils/paths'
 
@@ -36,7 +37,7 @@ const categories = [...new Set(projects.map((project) => project.data.category |
         <a class="project-record" data-project-category={(project.data.category || 'Project').toLowerCase()} href={withBase(`projects/${project.data.slug}`)}>
           <span class="project-record-number">{String(index + 1).padStart(2, '0')}</span>
           <div class="project-record-image">
-            {project.data.cover ? <img src={withBase(project.data.cover)} alt="" /> : <div aria-hidden="true"><i></i><i></i><i></i></div>}
+            <ProjectCover cover={project.data.cover} />
           </div>
           <div class="project-record-copy">
             <p>{project.data.category} / {project.data.date}</p>

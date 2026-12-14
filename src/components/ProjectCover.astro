@@ -1,0 +1,23 @@
+---
+import { getImage } from 'astro:assets'
+import placeholder from '../assets/project-placeholder.png'
+import { withBase } from '../utils/paths'
+
+interface Props { cover?: string }
+const cover = Astro.props.cover?.trim()
+const fallback = cover ? undefined : await getImage({ src: placeholder, format: 'webp', quality: 80 })
+---
+
+<img
+  {...fallback?.attributes}
+  src={cover ? withBase(cover) : fallback?.src}
+  class:list={{ 'project-cover-placeholder': !cover }}
+  alt=""
+  loading="lazy"
+  decoding="async"
+/>
+
+<style>
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .project-cover-placeholder { object-position: center 10%; }
+</style>
