@@ -156,8 +156,22 @@
 .room-photo { border: 1px solid var(--room-line); border-radius: 11px; background: var(--room-inset); }
 .room-avatar {
   position: relative;
-  display: block;
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
   aspect-ratio: 1.15;
+  overflow: hidden;
+  container-type: inline-size;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--room-accent) 10%, var(--room-inset)), var(--room-inset) 76%);
+}
+.room-avatar-art {
+  margin: 0;
+  color: color-mix(in srgb, var(--room-accent) 65%, var(--room-text));
+  font: 600 min(2.35cqi, 7px)/.94 var(--term-mono);
+  font-variant-ligatures: none;
+  letter-spacing: 0;
+  text-align: left;
+  white-space: pre;
 }
 .room-avatar svg {
   position: absolute;
@@ -260,6 +274,7 @@
   .room-profile h2 { margin-top: 0; }
   .room-profile h2::after { margin-inline: 0; }
   .room-profile-actions { flex-direction: row; flex-wrap: wrap; }
+  .room-avatar svg { inset: auto 4px 4px auto; width: 11px; height: 11px; padding: 3px; }
   .room-rail-categories { display: none; }
 }
 @media (max-width: 530px) {

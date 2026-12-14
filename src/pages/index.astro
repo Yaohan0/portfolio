@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro'
 import Navbar from '../components/Navbar.astro'
 import ResumeDownload from '../components/ResumeDownload.astro'
 import RoomIcon from '../components/RoomIcon.astro'
+import profilePortrait from '../assets/profile-portrait.txt?raw'
 import '../styles/portfolio-room.css'
 import { getCollection } from 'astro:content'
 import { withBase } from '../utils/paths'
@@ -98,10 +99,13 @@ const shortcuts = [
       <div class="room-layout">
         <aside class="room-left" aria-label="Profile and categories">
           <section class="room-panel room-profile">
-            <a class="room-photo room-avatar" href={withBase('about/#user-info')} aria-label="Open user info"><RoomIcon name="external" /></a>
+            <a class="room-photo room-avatar" href={withBase('about/#user-info')} aria-label={`Open user info for ${name}`}>
+              <pre class="room-avatar-art" aria-hidden="true">{profilePortrait.trimEnd()}</pre>
+              <RoomIcon name="external" />
+            </a>
             <div class="room-profile-copy">
               <h2>{name}</h2>
-              <p>I’m interested in how systems are secured and what digital evidence can tell us when something goes wrong.</p>
+              <p>Year 2 Cybersecurity Student</p>
               <div class="room-profile-actions">
                 <ResumeDownload />
                 <a id="experience" href={withBase('about/')}>More about me <RoomIcon name="external" /></a>
