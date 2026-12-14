@@ -2,163 +2,187 @@
 import Layout from '../layouts/Layout.astro'
 import Navbar from '../components/Navbar.astro'
 import ResumeDownload from '../components/ResumeDownload.astro'
+import RoomIcon from '../components/RoomIcon.astro'
+import '../styles/portfolio-room.css'
 import { getCollection } from 'astro:content'
 import { withBase } from '../utils/paths'
-import { getWorkModules, hasHighlightedModule, isHighlightedGrade, summariseCaseStudy } from '../utils/technical-work'
+import { coursework, getWorkModules, hasHighlightedModule, isHighlightedGrade, summariseCaseStudy, type WorkSummary } from '../utils/technical-work'
 
-const profileEntries = (await getCollection('profile')).sort((a, b) => a.data.order - b.data.order)
-const profile = profileEntries[0]?.data ?? { name: 'Yaohan', location: 'Singapore' }
-const name = profile.name === 'Yaohan' ? 'Yaohan Wang' : profile.name
-const selectedWork = (await getCollection('labs', ({ data }) =>
+const profiles = (await getCollection('profile')).sort((a, b) => a.data.order - b.data.order)
+const profile = profiles[0]?.data
+const name = !profile?.name || profile.name === 'Yaohan' ? 'Yaohan Wang' : profile.name
+const groups = ['Security', 'Networking', 'Data analytics', 'Development', 'Other'] as const
+const groupByModule: Record<string, typeof groups[number]> = {
+  CCF1C03: 'Security', CCD2C03: 'Security', CCD2C06: 'Security',
+  CCF1C04: 'Networking', CCF2C06: 'Networking',
+  CIA1C11: 'Data analytics',
+  CIA1C06: 'Development', CIT1C18: 'Development', CIT1C19: 'Development', CIT1C21: 'Development',
+}
+const caseStudies = (await getCollection('labs', ({ data }) =>
   data.type === 'Academic project' && data.status.trim().toLowerCase() === 'completed',
-))
-  .sort((a, b) => a.data.order - b.data.order)
-  .map(({ data }) => summariseCaseStudy(data))
+)).sort((a, b) => a.data.order - b.data.order)
+const entries: (WorkSummary & { href?: string; tags?: readonly string[] })[] = [
+  ...caseStudies.map(({ data }) => ({
+    ...summariseCaseStudy(data),
+    href: withBase(`labs/${data.slug}/`),
+    tags: data.topics,
+  })),
+  ...coursework,
+]
+const feed = entries
   .sort((a, b) => Number(hasHighlightedModule(b)) - Number(hasHighlightedModule(a)))
-  .slice(0, 3)
-
-const groups = [
-  { label: 'Studying', links: [{ text: 'Academic transcript', href: 'about/#academic-transcript' }] },
-  { label: 'Exploring', links: [{ text: 'Technical skills', href: 'skills/' }, { text: 'Credentials', href: 'achievements/' }] },
-  { label: 'Outside class', links: [{ text: 'CTF competitions', href: 'about/#ctf-competition' }, { text: 'Kayak racing', href: 'about/#kayak-racing' }] },
+  .map((entry) => ({
+    ...entry,
+    group: groupByModule[entry.moduleCodes?.[0] ?? ''] ?? 'Other',
+    highlight: getWorkModules(entry.moduleCodes).find(({ grade }) => isHighlightedGrade(grade)),
+    tags: entry.tags?.length ? entry.tags : getWorkModules(entry.moduleCodes).map(({ subject }) => subject),
+  }))
+const categories = groups.map((name) => ({ name, count: feed.filter((entry) => entry.group === name).length }))
+  .filter(({ count }) => count > 0)
+const featured = feed.filter(({ highlight }) => highlight).length
+const contacts = [
+  { name: 'Email', href: 'mailto:2503587D@student.tp.edu.sg' },
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/yaohan-wang-a22951363/' },
+  { name: 'GitHub', href: 'https://github.com/Yaohan0' },
+]
+const shortcuts = [
+  { name: 'Academic transcript', href: 'about/#academic-transcript' },
+  { name: 'Credentials', href: 'achievements/' },
+  { name: 'CTF competitions', href: 'about/#ctf-competition' },
+  { name: 'Kayak racing', href: 'about/#kayak-racing' },
 ]
 ---
 
-<Layout title="Yaohan Wang — Cybersecurity Portfolio" description="The personal portfolio of Yaohan Wang, a Cybersecurity & Digital Forensics student at Temasek Polytechnic." terminal>
-  <a class="home-skip" href="#main-content">Skip to main content</a>
-  <Navbar current="Home" theme="terminal" />
-  <main id="main-content" class="personal-home">
-    <div class="personal-column">
-      <section id="about" class="home-intro" aria-labelledby="intro-title">
-        <p class="home-location"><span aria-hidden="true"></span>{profile.location}</p>
-        <h1 id="intro-title">{name}<span aria-hidden="true">.</span></h1>
-        <p class="home-lede">I study Cybersecurity &amp; Digital Forensics at Temasek Polytechnic. I’m interested in how networks and systems are secured and what digital evidence can tell us when something goes wrong.</p>
-        <div class="home-actions">
-          <ResumeDownload />
-          <a id="experience" class="home-inline-link" href={withBase('about/')}>More about me <span aria-hidden="true">↗</span></a>
-        </div>
-        <dl class="home-directory">
-          {groups.map(({ label, links }) => (
-            <div>
-              <dt>{label}</dt>
-              <dd>{links.map(({ text, href }) => <a href={withBase(href)}>{text}</a>)}</dd>
+<Layout title="Yaohan Wang — Cybersecurity Portfolio" description="Explore Yaohan Wang’s cybersecurity, networking and data analytics projects at Temasek Polytechnic." terminal>
+  <div class="portfolio-room" data-room>
+    <a class="room-skip" href="#main-content">Skip to main content</a>
+    <Navbar current="Home" theme="terminal">
+      <div class="room-toolbar" slot="tools" data-enhance hidden>
+        <button type="button" class="room-icon-button" data-open-search aria-label="Search projects"><RoomIcon name="search" /></button>
+        <details class="room-preferences">
+          <summary class="room-icon-button" aria-label="Appearance settings"><RoomIcon name="palette" /></summary>
+          <div class="room-appearance">
+            <p class="room-widget-title">Appearance</p>
+            <p class="room-setting-label">Accent colour</p>
+            <div class="room-swatches" role="group" aria-label="Accent colour">
+              <button type="button" data-accent="lavender" aria-pressed="true"><span></span>Lavender</button>
+              <button type="button" data-accent="mint" aria-pressed="false"><span></span>Mint</button>
+              <button type="button" data-accent="blue" aria-pressed="false"><span></span>Blue</button>
             </div>
-          ))}
-        </dl>
+            <p class="room-setting-label">Project layout</p>
+            <div class="room-segmented" role="group" aria-label="Project layout">
+              <button type="button" data-view="grid" aria-pressed="true">Grid</button>
+              <button type="button" data-view="list" aria-pressed="false">List</button>
+            </div>
+          </div>
+        </details>
+        <button type="button" class="room-icon-button" data-toggle-tone aria-label="Light mode" aria-pressed="false"><RoomIcon name="moon" /><RoomIcon name="sun" /></button>
+      </div>
+    </Navbar>
+
+    <main id="main-content">
+      <section class="room-hero" id="about" aria-labelledby="intro-title">
+        <div class="room-hero-copy">
+          <p class="room-kicker"><span></span>{profile?.location || 'Singapore'} <span class="room-kicker-separator">/</span> Personal portfolio</p>
+          <h1 id="intro-title">{name}</h1>
+          <p class="room-subtitle">Cybersecurity &amp; Digital Forensics student at Temasek Polytechnic</p>
+          <a class="room-hero-link" href="#records">Explore my work <RoomIcon name="down" /></a>
+        </div>
+        <svg class="room-waves" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+          <path class="room-wave-back" d="M0 38C204-6 327 16 481 59S763 93 929 45 1269 3 1440 53V110H0Z"/>
+          <path class="room-wave-middle" d="M0 61C176 27 290 34 450 76S722 96 901 62 1218 18 1440 68V110H0Z"/>
+          <path class="room-wave-front" d="M0 79C194 42 319 83 463 98S720 103 891 78 1244 48 1440 82V110H0Z"/>
+        </svg>
       </section>
 
-      <section id="records" class="home-block" aria-labelledby="work-title">
-        <header class="home-block-heading">
-          <h2 id="work-title">Selected work</h2>
-          <a class="home-inline-link" href={withBase('labs/')}>All technical work <span aria-hidden="true">↗</span></a>
-        </header>
-        <ul class="home-work-list" role="list">
-          {selectedWork.map((work) => {
-            const highlight = getWorkModules(work.moduleCodes).find(({ grade }) => isHighlightedGrade(grade))
-            return (
-              <li>
-                <h3><a href={withBase(`labs/${work.slug}/`)}>{work.title} <span aria-hidden="true">↗</span></a></h3>
-                {highlight && <p class="home-work-grade">{highlight.subject} · {highlight.grade}</p>}
-                <p class="home-work-description">{work.description}</p>
-              </li>
-            )
-          })}
-        </ul>
-      </section>
+      <div class="room-layout">
+        <aside class="room-left" aria-label="Profile and categories">
+          <section class="room-panel room-profile">
+            <div class="room-photo room-avatar" aria-hidden="true"></div>
+            <div class="room-profile-copy">
+              <h2>{name}</h2>
+              <p>I’m interested in how systems are secured and what digital evidence can tell us when something goes wrong.</p>
+              <div class="room-profile-actions">
+                <ResumeDownload />
+                <a id="experience" href={withBase('about/')}>More about me <RoomIcon name="external" /></a>
+              </div>
+            </div>
+          </section>
+          <section class="room-panel room-rail-categories" data-enhance hidden>
+            <h2 class="room-widget-title">Categories</h2>
+            <ul class="room-rail-list" role="list">
+              {categories.map(({ name, count }) => (
+                <li><button type="button" data-category={name} aria-pressed="false"><span>{name}</span><span class="room-count">{count}</span></button></li>
+              ))}
+            </ul>
+          </section>
+        </aside>
 
-      <footer id="contact" class="home-block home-contact" aria-labelledby="contact-title">
-        <h2 id="contact-title">Contact</h2>
-        <p>Happy to talk about cybersecurity, internship opportunities, or projects you’re working on.</p>
-        <ul class="home-contact-links" role="list">
-          <li><a class="home-inline-link" href="mailto:2503587D@student.tp.edu.sg">Email <span aria-hidden="true">↗</span></a></li>
-          <li><a class="home-inline-link" href="https://www.linkedin.com/in/yaohan-wang-a22951363/">LinkedIn <span aria-hidden="true">↗</span></a></li>
-          <li><a class="home-inline-link" href="https://github.com/Yaohan0">GitHub <span aria-hidden="true">↗</span></a></li>
-        </ul>
+        <section id="records" class="room-feed" aria-labelledby="work-title">
+          <div class="room-feed-heading">
+            <div><p class="room-eyebrow">Portfolio archive</p><h2 id="work-title">Technical work</h2></div>
+            <a href={withBase('labs/')}>Full project index <RoomIcon name="external" /></a>
+          </div>
+          <div class="room-panel room-filters" data-enhance hidden>
+            <div class="room-filter-chips" role="group" aria-label="Filter projects by category">
+              <button type="button" data-category="all" aria-pressed="true">All work <span>{feed.length}</span></button>
+              {categories.map(({ name, count }) => <button type="button" data-category={name} aria-pressed="false">{name} <span>{count}</span></button>)}
+            </div>
+            <label class="room-search">
+              <RoomIcon name="search" />
+              <span class="room-sr-only">Search technical work</span>
+              <input type="search" placeholder="Search technical work…" data-search />
+            </label>
+          </div>
+          <p class="room-sr-only" data-results aria-live="polite"></p>
+          <div class="room-grid">
+            {feed.map((entry) => (
+              <article class:list={['room-panel', 'room-entry', { 'room-entry-featured': entry.highlight }]} data-entry data-entry-category={entry.group}>
+                <div class="room-photo room-cover" aria-hidden="true"></div>
+                <div class="room-entry-copy">
+                  <p class="room-entry-meta"><RoomIcon name="folder" /> {entry.group}{entry.highlight && <span class="room-grade">{entry.highlight.grade}</span>}</p>
+                  <h3>{entry.href ? <a href={entry.href}>{entry.title}</a> : entry.title}</h3>
+                  <p class="room-description">{entry.description}</p>
+                  {entry.highlight && <p class="room-module-grade">{entry.highlight.subject} · Module grade</p>}
+                  <ul class="room-tags" role="list">{entry.tags.slice(0, 3).map((tag) => <li>{tag}</li>)}</ul>
+                  {entry.href && <a class="room-read" href={entry.href}>Read case study <RoomIcon name="external" /></a>}
+                </div>
+              </article>
+            ))}
+          </div>
+          <p class="room-panel room-empty" data-empty hidden>No projects match. Try a different search or category.</p>
+        </section>
+
+        <aside class="room-right" aria-label="Portfolio information">
+          <section class="room-panel room-widget">
+            <h2 class="room-widget-title">At a glance</h2>
+            <dl class="room-stats">
+              <div><dt><RoomIcon name="folder" /> Projects</dt><dd>{feed.length}</dd></div>
+              <div><dt><RoomIcon name="star" /> Grade highlights</dt><dd>{featured}</dd></div>
+              <div><dt><RoomIcon name="grid" /> Categories</dt><dd>{categories.length}</dd></div>
+            </dl>
+            <p class="room-stat-note">Gold borders mark work from modules in which I earned an A or Distinction.</p>
+          </section>
+          <section class="room-panel room-widget">
+            <h2 class="room-widget-title">Quick links</h2>
+            <ul class="room-shortcuts" role="list">
+              {shortcuts.map(({ name, href }) => <li><a href={withBase(href)}>{name}<RoomIcon name="external" /></a></li>)}
+            </ul>
+          </section>
+        </aside>
+      </div>
+
+      <footer id="contact" class="room-footer">
+        <h2>Let’s connect</h2>
+        <p>Open to conversations about cybersecurity, internships and projects.</p>
+        <ul role="list">{contacts.map(({ name, href }) => <li><a href={href}>{name} <RoomIcon name="external" /></a></li>)}</ul>
       </footer>
-    </div>
-  </main>
+    </main>
+  </div>
 </Layout>
 
-<style>
-  .personal-home {
-    background-image: radial-gradient(circle, rgb(166 181 193 / .16) .8px, transparent 1px);
-    background-size: 24px 24px;
-  }
-
-  .personal-column {
-    width: min(720px, calc(100% - 44px));
-    margin-inline: auto;
-    padding-block: clamp(35px, 6vw, 74px) 50px;
-  }
-
-  .home-skip {
-    position: absolute;
-    z-index: 60;
-    top: 8px;
-    left: 8px;
-    transform: translateY(-160%);
-    padding: 10px 14px;
-    background: var(--term-bg);
-    color: var(--term-text);
-  }
-
-  .home-skip:focus { transform: none; }
-  .home-location {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    margin-bottom: 12px;
-    color: var(--term-muted);
-    font: .78rem/1.5 var(--term-mono);
-  }
-
-  .home-location span { width: 7px; height: 7px; border-radius: 50%; background: var(--term-green); }
-
-  h1 {
-    margin: 0 0 14px;
-    font: 720 clamp(2.5rem, 7vw, 3.5rem)/1.07 var(--term-sans);
-    letter-spacing: -.055em;
-  }
-
-  h1 span { color: var(--term-green); }
-  .home-lede { max-width: 57ch; color: var(--term-muted); font-size: 1.07rem; line-height: 1.65; }
-  .home-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 19px; margin-top: 19px; }
-  .home-inline-link { color: var(--term-blue); text-decoration: underline; text-underline-offset: .25em; }
-  .home-inline-link:hover { color: var(--term-text); }
-  .home-inline-link span, .home-work-list h3 span { font-size: .85em; }
-
-  .home-directory { display: grid; gap: 8px; margin-top: 26px; }
-  .home-directory > div { display: grid; grid-template-columns: 6.9rem minmax(0, 1fr); align-items: baseline; gap: 6px 10px; }
-  .home-directory dt { color: var(--term-muted); font-size: .9rem; }
-  .home-directory dd { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
-  .home-directory a {
-    padding: 4px 8px;
-    border: 1px solid var(--term-border);
-    border-radius: 4px;
-    background: var(--term-panel);
-    color: var(--term-text);
-    font-size: .87rem;
-  }
-  .home-directory a:hover { border-color: var(--term-blue); color: var(--term-blue); }
-
-  .home-block { margin-top: clamp(36px, 5vw, 62px); padding-top: 23px; border-top: 1px solid var(--term-border); }
-  .home-block-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 5px 14px; }
-  h2 { font: 680 1.35rem/1.24 var(--term-sans); letter-spacing: -.025em; }
-  .home-block-heading > a { font-size: .88rem; }
-  .home-work-list, .home-contact-links { margin: 0; padding: 0; list-style: none; }
-  .home-work-list li { padding-block: 14px; }
-  .home-work-list li + li { border-top: 1px solid var(--term-border); }
-  .home-work-list h3 { font-size: 1.06rem; font-weight: 650; }
-  .home-work-list h3 a:hover { color: var(--term-blue); text-decoration: underline; text-underline-offset: .2em; }
-  .home-work-list h3 span { margin-left: 4px; color: var(--term-blue); }
-  .home-work-grade { margin-top: 4px; color: var(--term-gold); font: .72rem/1.5 var(--term-mono); }
-  .home-work-description, .home-contact > p { margin-top: 5px; color: var(--term-muted); line-height: 1.6; }
-  .home-contact { margin-top: 30px; }
-  .home-contact > p { margin-top: 9px; }
-  .home-contact-links { display: flex; flex-wrap: wrap; gap: 8px 17px; margin-top: 12px; }
-
-  @media (max-width: 440px) {
-    .personal-column { width: calc(100% - 36px); }
-    .home-directory > div { grid-template-columns: 1fr; }
-  }
-</style>
+<script>
+  import { setupPortfolioRoom } from '../scripts/portfolio-room'
+  setupPortfolioRoom()
+  document.addEventListener('astro:page-load', setupPortfolioRoom)
+</script>

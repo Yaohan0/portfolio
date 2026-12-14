@@ -21,6 +21,7 @@ const links = [
         ))}
         <a href={`${base.replace(/\/$/, '')}/#contact`}>Contact</a>
       </div>
+      <slot name="tools" />
     </nav>
   </header>
 ) : (

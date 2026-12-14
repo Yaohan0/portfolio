@@ -1,12 +1,12 @@
 .terminal-portfolio {
-  --term-bg: #0c1118;
-  --term-panel: #101821;
-  --term-bar: #17212b;
-  --term-border: #2a3946;
-  --term-muted: #a6b5c1;
-  --term-text: #ecf3f6;
-  --term-green: #91dfb6;
-  --term-blue: #8fc9ef;
+  --term-bg: #131217;
+  --term-panel: #222129;
+  --term-bar: #2b2836;
+  --term-border: #383344;
+  --term-muted: #c2b9cf;
+  --term-text: #f1edf7;
+  --term-green: #d6c9fa;
+  --term-blue: #bfccf3;
   --term-gold: #e5bc6e;
   --term-mono: "JetBrains Mono", Consolas, monospace;
   --term-sans: "Space Grotesk", system-ui, sans-serif;
@@ -23,7 +23,7 @@
   position: sticky;
   inset-block-start: 0;
   z-index: 40;
-  background: rgba(12, 17, 24, .96);
+  background: color-mix(in srgb, var(--term-bg) 96%, transparent);
   border-bottom: 1px solid var(--term-border);
 }
 .terminal-site-nav nav {
@@ -159,7 +159,7 @@
   background: var(--term-green);
   color: #0b1c15;
 }
-.terminal-button:hover { background: #b8efce; }
+.terminal-button:hover { background: #e8e0fd; }
 .terminal-text-link { color: var(--term-blue); text-underline-offset: 4px; }
 .terminal-text-link:hover { text-decoration: underline; }
 
