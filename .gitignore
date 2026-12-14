@@ -4,6 +4,9 @@ dist/
 # generated types
 .astro/
 
+# Private blog drafts (local preview only)
+/src/content/blog/_drafts/
+
 # dependencies
 node_modules/
 

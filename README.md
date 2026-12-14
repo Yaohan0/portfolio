@@ -41,6 +41,24 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
+## Writing for the blog
+
+```sh
+npm run blog:new -- revision "My revision topic"
+npm run blog:new -- ctf "Challenge name"
+npm run astro -- dev --background
+```
+
+Open `/blog/` on the local address printed by Astro. The post generator puts an editable
+Markdown template in `src/content/blog/_drafts/`, a gitignored folder visible only in
+local development. Use a local-only dev server when reviewing private notes.
+
+To publish a reviewed post, check the event's writeup rules (including embargoes) if
+applicable, and remove any secrets or personal information. Move the Markdown file into
+`src/content/blog/`, replace the summary, set `draft: false`, and commit and deploy it.
+Never commit a private post or put its attachments in `public/`: files committed to a
+public repository can be read even when they're hidden from the website.
+
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).

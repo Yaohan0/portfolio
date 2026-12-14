@@ -6,6 +6,7 @@ interface Props { current?: string; theme?: 'dark' | 'light' | 'terminal' }
 const { current = 'Home', theme } = Astro.props
 const links = [
   { label: 'Home', href: base, activeFor: 'Home' },
+  { label: 'Blog', href: withBase('blog/'), activeFor: 'Blog' },
   { label: 'Technical Skills', shortLabel: 'Skills', href: withBase('skills/'), activeFor: 'Skills' },
   { label: 'Technical Work', shortLabel: 'Work', href: withBase('labs/'), activeFor: 'Labs' },
   { label: 'More about me', shortLabel: 'About', href: withBase('about/'), activeFor: 'About' },
@@ -39,6 +40,7 @@ const groups: { label: string; icon: 'link' | 'person' | 'info' | 'more'; pages:
       <a href={base} class="terminal-brand" aria-label="Yaohan home"><SignatureMark /></a>
       <div class="terminal-nav-links">
         <a class="terminal-nav-item" href={base} aria-current={current === 'Home' ? 'page' : undefined}><RoomIcon name="home" /> Home</a>
+        <a class="terminal-nav-item" href={withBase('blog/')} aria-current={current === 'Blog' ? 'page' : undefined}><RoomIcon name="book" /> Blog</a>
         <a class="terminal-nav-item" href={withBase('labs/')} aria-current={current === 'Labs' ? 'page' : undefined}><RoomIcon name="archive" /> Archive</a>
         {groups.map(({ label, icon, pages, items }) => (
           <details class:list={['terminal-nav-group', { 'terminal-nav-active': pages.includes(current) }]} name="portfolio-nav">

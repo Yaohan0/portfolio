@@ -1,0 +1,41 @@
+---
+import { render } from 'astro:content'
+import Layout from '../../layouts/Layout.astro'
+import Navbar from '../../components/Navbar.astro'
+import RoomIcon from '../../components/RoomIcon.astro'
+import { blogCategories, formatBlogDate, getBlogPosts, isLocalDraft } from '../../utils/blog'
+import { withBase } from '../../utils/paths'
+import '../../styles/blog.css'
+
+export async function getStaticPaths() {
+  return (await getBlogPosts()).map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }))
+}
+
+const { post } = Astro.props
+const { Content } = await render(post)
+const { title, category, summary, date, tags } = post.data
+const section = blogCategories[category]
+---
+
+<Layout terminal title={`${title} — Yaohan’s Blog`} description={summary || section.description}>
+  <Navbar current="Blog" theme="terminal" />
+  <main class="terminal-shell blog-shell blog-read">
+    <a class="blog-back" href={withBase(`blog/#${category}`)}><span aria-hidden="true">←</span> {section.label}</a>
+    <article class="blog-article">
+      <header>
+        <p class="blog-eyebrow"><RoomIcon name={section.icon} /> {section.label}</p>
+        <h1>{title}</h1>
+        {summary && <p class="blog-summary">{summary}</p>}
+        <p class="blog-post-meta">
+          <time datetime={date}>{formatBlogDate(date)}</time>
+          {isLocalDraft(post) && <span class="blog-draft">Local draft</span>}
+        </p>
+        {tags.length > 0 && <ul class="blog-tags" aria-label="Tags" role="list">{tags.map((tag) => <li>{tag}</li>)}</ul>}
+      </header>
+      <div class="blog-prose"><Content /></div>
+    </article>
+  </main>
+</Layout>

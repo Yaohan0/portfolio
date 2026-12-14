@@ -13,6 +13,7 @@
     "dev:studio": "concurrently \"astro dev\" \"node scripts/studio-server.mjs\"",
     "dev:all": "concurrently \"astro dev\" \"decap-server\" \"node scripts/studio-server.mjs\"",
     "build": "astro build",
+    "blog:new": "node scripts/new-blog-post.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

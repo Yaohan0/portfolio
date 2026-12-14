@@ -13,6 +13,21 @@ const linkSchema = z.object({
   url: z.string(),
 })
 
+const blog = defineCollection({
+  loader: glob({
+    pattern: import.meta.env.DEV ? ['*.md', '_drafts/*.md'] : '*.md',
+    base: './src/content/blog',
+  }),
+  schema: z.object({
+    title: z.string().min(1),
+    summary: z.string().default(''),
+    category: z.enum(['revision', 'ctf']),
+    date: z.iso.date(),
+    tags: z.array(z.string()).default([]),
+    draft: z.boolean().default(true),
+  }),
+})
+
 const labs = defineCollection({
   loader: glob({
     pattern: '**/*.md',
@@ -232,6 +247,7 @@ const profile = defineCollection({
 })
 
 export const collections = {
+  blog,
   labs,
   projects,
   writeups,
