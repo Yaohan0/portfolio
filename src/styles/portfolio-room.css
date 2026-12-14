@@ -128,12 +128,21 @@
   pointer-events: none;
   content: '';
 }
+.room-hero[data-hero-video-ready='true']::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, #11172838, #1117288a 53%, #11172845);
+  pointer-events: none;
+  content: '';
+}
 .room-hero-video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 37%;
   opacity: 0;
   pointer-events: none;
 }
@@ -303,6 +312,7 @@
   .room-toolbar { grid-column: 2; grid-row: 1; }
 }
 @media (max-width: 715px) {
+  .room-hero-video { object-position: 50% 45%; }
   .room-layout { width: calc(100% - 26px); grid-template-columns: minmax(0, 1fr); }
   .room-profile { display: grid; grid-template-columns: minmax(56px, .38fr) minmax(0, 1fr); gap: 13px; align-items: center; text-align: left; }
   .room-profile h2 { margin-top: 0; }

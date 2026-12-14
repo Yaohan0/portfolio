@@ -43,11 +43,15 @@ All commands are run from the root of the project, from a terminal:
 
 ## Homepage background video
 
-The homepage uses the silent, looping `public/media/portfolio-hero-loop.mp4`.
-To generate a fresh copy of the original abstract animation, use
+The homepage uses the silent, looping kayaking footage at
+`public/media/portfolio-kayak-loop.mp4`. The gradient is shown when the video is unable
+to start, including when the visitor prefers reduced motion. To swap clips, update the video path in
+`src/pages/index.astro` and check the crop on desktop and mobile.
+
+The original abstract loop is still available at `public/media/portfolio-hero-loop.mp4`.
+To regenerate it, use
 `python scripts/render-hero-loop.py --output new-hero.mp4` with NumPy and an FFmpeg
-build that includes libx264. Replace the existing MP4 after previewing the result.
-Keep replacements short, silent, and seamless.
+build that includes libx264. Keep replacements short, silent, and seamless.
 
 ## Writing for the blog
 
