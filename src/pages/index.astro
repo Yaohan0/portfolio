@@ -9,7 +9,7 @@ import '../styles/portfolio-room.css'
 import { getCollection } from 'astro:content'
 import { withBase } from '../utils/paths'
 import { homepageProfileDefaults } from '../utils/homepage-profile.mjs'
-import { coursework, getWorkModules, hasHighlightedModule, isHighlightedGrade, summariseCaseStudy, type WorkSummary } from '../utils/technical-work'
+import { coursework, getWorkModules, hasHighlightedModule, isHighlightedGrade, studyLinkLabel, summariseCaseStudy, type WorkSummary } from '../utils/technical-work'
 
 const profiles = (await getCollection('profile')).sort((a, b) => a.data.order - b.data.order)
 const profile = profiles[0]?.data
@@ -20,13 +20,15 @@ const location = profile?.location.trim() || homepageProfileDefaults.location
 const cardRole = profile?.cardRole.trim() || homepageProfileDefaults.cardRole
 const groups = ['Security', 'Networking', 'Data analytics', 'Development', 'Other'] as const
 const groupByModule: Record<string, typeof groups[number]> = {
-  CCF1C03: 'Security', CCD2C03: 'Security', CCD2C06: 'Security',
+  CCF1C03: 'Security', CCD2C03: 'Security', CCD2C04: 'Security', CCD2C06: 'Security', ITSMA: 'Security',
   CCF1C04: 'Networking', CCF2C06: 'Networking',
   CIA1C11: 'Data analytics',
   CIA1C06: 'Development', CIT1C18: 'Development', CIT1C19: 'Development', CIT1C21: 'Development',
 }
 const caseStudies = (await getCollection('labs', ({ data }) =>
-  data.type === 'Academic project' && data.status.trim().toLowerCase() === 'completed',
+  studyLinkLabel(data.type)
+    ? data.status.trim().toLowerCase() !== 'draft'
+    : data.type === 'Academic project' && data.status.trim().toLowerCase() === 'completed',
 )).sort((a, b) => a.data.order - b.data.order)
 const entries: (WorkSummary & { href?: string; tags?: readonly string[] })[] = [
   ...caseStudies.map(({ data }) => ({
@@ -157,7 +159,7 @@ const shortcuts = [
                   <p class="room-description">{entry.description}</p>
                   {entry.highlight && <p class="room-module-grade">{entry.highlight.subject} · Module grade</p>}
                   <ul class="room-tags" role="list">{entry.tags.slice(0, 3).map((tag) => <li>{tag}</li>)}</ul>
-                  {entry.href && <a class="room-read" href={entry.href}>Read case study <RoomIcon name="external" /></a>}
+                  {entry.href && <a class="room-read" href={entry.href}>{studyLinkLabel(entry.type) ?? 'Read case study'} <RoomIcon name="external" /></a>}
                 </div>
               </article>
             ))}

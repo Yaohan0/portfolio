@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro'
 import Navbar from '../../components/Navbar.astro'
 import { getCollection, render } from 'astro:content'
 import { withBase } from '../../utils/paths'
+import { studyLinkLabel } from '../../utils/technical-work'
 
 export async function getStaticPaths() {
   const labs = await getCollection('labs')
@@ -20,7 +21,8 @@ export async function getStaticPaths() {
 const { lab } = Astro.props
 const { Content } = await render(lab)
 
-const isCaseStudy = lab.data.type === 'Academic project'
+const isFormulaSheet = lab.data.type === 'Formula sheet'
+const isCaseStudy = lab.data.type === 'Academic project' || Boolean(studyLinkLabel(lab.data.type))
 const hasCover = Boolean(lab.data.cover)
 const hasTools = lab.data.tools.length > 0
 const hasTopics = lab.data.topics.length > 0
@@ -97,7 +99,7 @@ const hasFiles = lab.data.files.length > 0
 
     <!-- EXTRA INFO LOWER DOWN -->
     <section class="mx-auto max-w-6xl px-6 pb-28">
-      <div class="grid gap-8 md:grid-cols-2">
+      {!isFormulaSheet && <div class="grid gap-8 md:grid-cols-2">
         <article class="rounded-3xl border border-white/10 bg-[#111111]/80 p-8">
           <p class="font-mono text-xs uppercase tracking-[0.3em] text-[#c9ff5f]">
             Tools
@@ -172,7 +174,7 @@ const hasFiles = lab.data.files.length > 0
             </p>
           )}
         </article>}
-      </div>
+      </div>}
 
       <div class="mt-12 border-t border-white/10 pt-8">
         <a
@@ -195,4 +197,39 @@ const hasFiles = lab.data.files.length > 0
   }
   .case-study-copy :global(h2:first-child) { margin-top: 0; }
   .case-study-copy :global(p) { max-width: 74ch; line-height: 1.75; }
+  .case-study-copy :global(details) {
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--term-border);
+    border-radius: .75rem;
+    color: var(--term-muted);
+  }
+  .case-study-copy :global(summary) {
+    cursor: pointer;
+    color: var(--term-text);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .case-study-copy :global(details[open] summary) { margin-bottom: .75rem; }
+  .case-study-copy :global(.formulas) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .35rem 2rem;
+    align-items: center;
+    color: var(--term-text);
+  }
+  .case-study-copy :global(.formulas dt) {
+    font: 500 .95rem/1.5 var(--term-sans);
+    color: var(--term-muted);
+  }
+  .case-study-copy :global(.formulas dd) {
+    overflow-x: auto;
+    padding-block: .6rem;
+    margin: 0 0 .75rem;
+    font-size: clamp(1.05rem, 2vw, 1.35rem);
+  }
+  .case-study-copy :global(.formulas math) { display: block math; math-style: normal; width: max-content; }
+  @media (min-width: 850px) {
+    .case-study-copy :global(.formulas) { grid-template-columns: 14rem minmax(0, 1fr); }
+    .case-study-copy :global(.formulas dd) { margin: 0; }
+  }
 </style>

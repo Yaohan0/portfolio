@@ -1,6 +1,7 @@
 import { getModuleResult } from './academic-transcript'
 
 export interface WorkSummary {
+  type?: string
   title: string
   description: string
   moduleCodes?: readonly string[]
@@ -24,11 +25,6 @@ export const coursework: readonly WorkSummary[] = [
     moduleCodes: ['CIA1C06', 'CIT1C21'],
   },
   {
-    title: 'Security Assessment Case Study',
-    description: 'Contributed to a team report on an authorised coursework lab. We documented security findings, explained their impact and recommended defensive improvements.',
-    moduleCodes: ['CCD2C03'],
-  },
-  {
     title: 'Data Breach Awareness Poster',
     description: 'Created an infographic for a fictional e-commerce business. I used a Singapore data breach as an example to explain confidentiality, integrity and availability, and suggested practical safeguards.',
     moduleCodes: ['CCF1C03'],
@@ -48,14 +44,26 @@ export const coursework: readonly WorkSummary[] = [
     description: 'Built a Cisco Packet Tracer network connecting an office and warehouse to a simulated cloud provider. I set up wired and wireless access, then verified routing, automatic addressing and name resolution.',
     moduleCodes: ['CCF1C04'],
   },
-  {
-    title: 'Linux Server Administration and Security',
-    description: 'Worked with a team to set up SSH and Apache services on Linux. I helped troubleshoot access and service faults and verify that clients could connect as intended.',
-    moduleCodes: ['CCD2C06'],
-  },
 ]
 
+export function studyLinkLabel(type?: string) {
+  if (type === 'Formula sheet') return 'View formula sheet'
+  if (type === 'Revision notes') return 'Read revision notes'
+}
+
 const caseStudyInfo: Record<string, Pick<WorkSummary, 'moduleCodes'> & { description?: string }> = {
+  'it-security-management-and-audit': {
+    moduleCodes: ['ITSMA'],
+  },
+  'security-assessment': {
+    moduleCodes: ['CCD2C03'],
+  },
+  'digital-forensics': {
+    moduleCodes: ['CCD2C04'],
+  },
+  'linux-servers': {
+    moduleCodes: ['CCD2C06'],
+  },
   'windows-security-hardening': {
     moduleCodes: ['CCF1C03'],
   },

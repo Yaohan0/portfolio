@@ -1,5 +1,5 @@
 ---
-import { getWorkModules, isHighlightedGrade, type WorkSummary } from '../utils/technical-work'
+import { getWorkModules, isHighlightedGrade, studyLinkLabel, type WorkSummary } from '../utils/technical-work'
 
 interface Props {
   work: WorkSummary
@@ -27,5 +27,5 @@ const highlights = modules.filter(({ grade }) => isHighlightedGrade(grade))
   )}
   <Heading>{work.title}</Heading>
   <p>{work.description}</p>
-  {href && <span class="terminal-text-link">View case study <span aria-hidden="true">↗</span></span>}
+  {href && <span class="terminal-text-link">{studyLinkLabel(work.type) ?? 'View case study'} <span aria-hidden="true">↗</span></span>}
 </Card>
