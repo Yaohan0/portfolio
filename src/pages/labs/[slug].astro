@@ -59,6 +59,10 @@ const hasFiles = lab.data.files.length > 0
           {lab.data.description}
         </p>
 
+        {isCaseStudy && hasFiles && (
+          <a href="#project-files" class="terminal-text-link mt-5 inline-flex">Download project reports ↓</a>
+        )}
+
         {hasCover && (
           <img
             src={withBase(lab.data.cover)}
@@ -134,28 +138,33 @@ const hasFiles = lab.data.files.length > 0
           )}
         </article>
 
-        {(hasFiles || !isCaseStudy) && <article class="rounded-3xl border border-white/10 bg-[#111111]/80 p-8 md:col-span-2">
-          <p class="font-mono text-xs uppercase tracking-[0.3em] text-[#c9ff5f]">
-            Attached Files
-          </p>
+        {(hasFiles || !isCaseStudy) && <article id="project-files" aria-labelledby="project-files-heading" class="rounded-3xl border border-white/10 bg-[#111111]/80 p-8 md:col-span-2">
+          <h2 id="project-files-heading" class="font-mono text-xs uppercase tracking-[0.3em] text-[#c9ff5f]">
+            {isCaseStudy ? 'Project downloads' : 'Attached files'}
+          </h2>
 
           {hasFiles ? (
             <div class="mt-6 grid gap-4 md:grid-cols-2">
-              {lab.data.files.map((file) => (
-                <a
-                  href={withBase(file.url)}
-                  target="_blank"
-                  class="rounded-2xl border border-white/10 bg-black/30 p-5 transition hover:border-[#c9ff5f]/60"
-                >
-                  <p class="font-mono text-xs uppercase tracking-widest text-[#c9ff5f]">
-                    {file.type}
-                  </p>
+              {lab.data.files.map((file) => {
+                const isDownload = /^\/downloads\/[a-z0-9-]+\.docx$/i.test(file.url)
+                return (
+                  <a
+                    href={withBase(file.url)}
+                    download={isDownload ? file.url.split('/').pop() : undefined}
+                    target={isDownload ? undefined : '_blank'}
+                    rel={isDownload ? undefined : 'noopener noreferrer'}
+                    class="rounded-2xl border border-white/10 bg-black/30 p-5 transition hover:border-[#c9ff5f]/60"
+                  >
+                    <p class="font-mono text-xs uppercase tracking-widest text-[#c9ff5f]">
+                      {file.type}{isDownload && ' ↓'}
+                    </p>
 
-                  <p class="mt-2 text-sm font-bold text-[#f3efe4]">
-                    {file.name}
-                  </p>
-                </a>
-              ))}
+                    <p class="mt-2 text-sm font-bold text-[#f3efe4]">
+                      {file.name}
+                    </p>
+                  </a>
+                )
+              })}
             </div>
           ) : (
             <p class="mt-6 text-sm leading-7 text-[#6f6a63]">

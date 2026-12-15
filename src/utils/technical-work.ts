@@ -61,7 +61,6 @@ const caseStudyInfo: Record<string, Pick<WorkSummary, 'moduleCodes'> & { descrip
   },
   'enterprise-network-segmentation': {
     moduleCodes: ['CCF2C06'],
-    description: 'Designed a segmented enterprise network, starting with a topology and subnetting proposal. I built the network and documented tests for routing, connectivity and failover.',
   },
   'power-bi-data-reporting': {
     moduleCodes: ['CIA1C11'],

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="470" viewBox="0 0 800 470" role="img" aria-labelledby="title desc">
+  <title id="title">Topology Y — campus network and WAN paths</title>
+  <desc id="desc">Campus areas 100, 200 and 300 connect to the Area 0 backbone. The network uses a preferred WAN path through the admin router and a floating static backup route through the engineering router to reach external lab services.</desc>
+  <rect width="800" height="470" rx="20" fill="#181621"/>
+  <text x="46" y="51" fill="#cab9f8" font-family="Consolas, monospace" font-size="16" letter-spacing="2">ENTERPRISE NETWORKING / TOPOLOGY Y</text>
+  <text x="46" y="90" fill="#f7f3ff" font-family="system-ui, sans-serif" font-size="29" font-weight="700">Campus core and WAN paths</text>
+
+  <g fill="none" stroke-linecap="round" stroke-width="3">
+    <path d="M400 253v46M152 335v-36h496v36M400 299v36" stroke="#8b79b4"/>
+    <path d="M400 195v-18q0-12 12-12h151" stroke="#b9e2d9"/>
+    <path d="M545 224h7q11 0 11-12v-11" stroke="#e6c791" stroke-dasharray="6 7"/>
+  </g>
+  <g stroke-width="1.5">
+    <rect x="255" y="195" width="290" height="58" rx="12" fill="#362846" stroke="#b99bf2"/>
+    <rect x="563" y="133" width="195" height="73" rx="12" fill="#253731" stroke="#75a998"/>
+    <rect x="42" y="335" width="220" height="80" rx="12" fill="#242032" stroke="#756095"/>
+    <rect x="290" y="335" width="220" height="80" rx="12" fill="#242032" stroke="#756095"/>
+    <rect x="538" y="335" width="220" height="80" rx="12" fill="#242032" stroke="#756095"/>
+  </g>
+  <g font-family="system-ui, sans-serif" fill="#f7f3ff" font-size="20" font-weight="650" text-anchor="middle">
+    <text x="400" y="230">OSPF Area 0 backbone</text>
+    <text x="660" y="163">Simulated ISP</text>
+    <text x="152" y="368">Area 100</text>
+    <text x="400" y="368">Area 200</text>
+    <text x="648" y="368">Area 300</text>
+  </g>
+  <g font-family="system-ui, sans-serif" fill="#d4cce3" font-size="14" text-anchor="middle">
+    <text x="660" y="186">DNS · web · email</text>
+    <text x="152" y="393">Student &amp; warden networks</text>
+    <text x="400" y="393">Staff &amp; library networks</text>
+    <text x="648" y="393">Engineering &amp; campus VLANs</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="14" font-weight="600">
+    <text x="432" y="152" fill="#c4efe5">Primary WAN route</text>
+    <text x="574" y="231" fill="#f4d59c">Floating static backup</text>
+  </g>
+</svg>
